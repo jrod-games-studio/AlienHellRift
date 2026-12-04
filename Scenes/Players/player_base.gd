@@ -441,9 +441,12 @@ func _split_weapon_layers():
 	var old = get_node("Weapons")
 	for slot in range(1, 7):
 		var h = old.get_node(str(slot))
+		var own = h.owner
+		h.owner = null            # avoids the "owner inconsistent" warning on reparent
 		old.remove_child(h)
 		h.name = "W" + str(slot)
 		add_child(h)
+		h.owner = own
 	old.queue_free()
 	_front = [false, false, false, false, false, false]
 	for slot in range(1, 7):
