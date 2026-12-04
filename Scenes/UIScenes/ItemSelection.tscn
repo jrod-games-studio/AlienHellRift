@@ -1,0 +1,270 @@
+[gd_scene load_steps=8 format=3 uid="uid://c2iugdg3a85hb"]
+
+[ext_resource type="Script" path="res://Scenes/UIScenes/ItemSelection.gd" id="1_tdqd8"]
+[ext_resource type="Texture2D" path="res://Assets/UI/button.png" id="2_s5eoj"]
+[ext_resource type="Texture2D" path="res://Assets/UI/panel.png" id="3_v3bwc"]
+[ext_resource type="Texture2D" path="res://Assets/UI/button_pressed.png" id="3_vg3m0"]
+[ext_resource type="Texture2D" path="res://Assets/UI/panel.png" id="4_g0cfq"]
+[ext_resource type="Texture2D" path="res://Assets/HUD/coin.png" id="4_nesf6"]
+[ext_resource type="PackedScene" uid="uid://chlyusaxsmvoq" path="res://Scenes/UIScenes/PlayerStats.tscn" id="7_nkflx"]
+
+[node name="item_selection" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_tdqd8")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.03, 0.07, 1)
+
+[node name="M1" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="M1"]
+layout_mode = 2
+
+[node name="Top" type="Control" parent="M1/VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="M1/VBoxContainer/Top"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Control" parent="M1/VBoxContainer/Top/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ButtonPlayerStats" type="TextureButton" parent="M1/VBoxContainer/Top/HBoxContainer/Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("2_s5eoj")
+texture_pressed = ExtResource("3_vg3m0")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="M1/VBoxContainer/Top/HBoxContainer/Button/ButtonPlayerStats"]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 25.0
+offset_right = 131.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 30
+text = "Stats"
+
+[node name="Space" type="Control" parent="M1/VBoxContainer/Top/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 4.43
+
+[node name="Money" type="Control" parent="M1/VBoxContainer/Top/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="M1/VBoxContainer/Top/HBoxContainer/Money"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="C1" type="Control" parent="M1/VBoxContainer/Top/HBoxContainer/Money/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Icon" type="TextureRect" parent="M1/VBoxContainer/Top/HBoxContainer/Money/HBoxContainer/C1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 116.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+size_flags_horizontal = 3
+texture = ExtResource("4_nesf6")
+expand_mode = 3
+stretch_mode = 2
+
+[node name="C2" type="Control" parent="M1/VBoxContainer/Top/HBoxContainer/Money/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="text" type="RichTextLabel" parent="M1/VBoxContainer/Top/HBoxContainer/Money/HBoxContainer/C2"]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/normal_font_size = 50
+text = "10"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Space2" type="Control" parent="M1/VBoxContainer"]
+custom_minimum_size = Vector2(0, 10)
+layout_mode = 2
+
+[node name="Middle" type="Control" parent="M1/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="BG" type="TextureRect" parent="M1/VBoxContainer/Middle"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_v3bwc")
+
+[node name="MarginContainer" type="MarginContainer" parent="M1/VBoxContainer/Middle/BG"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 150
+theme_override_constants/margin_bottom = 20
+
+[node name="ScrollContainer" type="ScrollContainer" parent="M1/VBoxContainer/Middle/BG/MarginContainer"]
+clip_contents = false
+layout_mode = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+
+[node name="shop" type="GridContainer" parent="M1/VBoxContainer/Middle/BG/MarginContainer/ScrollContainer"]
+custom_minimum_size = Vector2(10000, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 20
+
+[node name="Space3" type="Control" parent="M1/VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="Bottom" type="Control" parent="M1/VBoxContainer"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="M1/VBoxContainer/Bottom"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="inventory" type="Control" parent="M1/VBoxContainer/Bottom/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BG" type="TextureRect" parent="M1/VBoxContainer/Bottom/HBoxContainer/inventory"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_g0cfq")
+
+[node name="ScrollContainer2" type="ScrollContainer" parent="M1/VBoxContainer/Bottom/HBoxContainer/inventory"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+
+[node name="inventory" type="GridContainer" parent="M1/VBoxContainer/Bottom/HBoxContainer/inventory/ScrollContainer2"]
+custom_minimum_size = Vector2(10000, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+columns = 20
+
+[node name="Button" type="Control" parent="M1/VBoxContainer/Bottom/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ButtonNext" type="TextureButton" parent="M1/VBoxContainer/Bottom/HBoxContainer/Button"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -80.0
+offset_right = 256.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+texture_normal = ExtResource("2_s5eoj")
+texture_pressed = ExtResource("3_vg3m0")
+
+[node name="Label" type="Label" parent="M1/VBoxContainer/Bottom/HBoxContainer/Button/ButtonNext"]
+layout_mode = 0
+offset_left = 132.0
+offset_top = 38.6666
+offset_right = 416.0
+offset_bottom = 117.667
+theme_override_font_sizes/font_size = 55
+text = "Go(Wave1)"
+
+[node name="SlotPlayerStats" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PlayerStats" parent="SlotPlayerStats" instance=ExtResource("7_nkflx")]
+layout_mode = 1
+
+[connection signal="pressed" from="M1/VBoxContainer/Top/HBoxContainer/Button/ButtonPlayerStats" to="." method="_on_button_player_stats_pressed"]
+[connection signal="pressed" from="M1/VBoxContainer/Bottom/HBoxContainer/Button/ButtonNext" to="." method="_on_button_next_pressed"]

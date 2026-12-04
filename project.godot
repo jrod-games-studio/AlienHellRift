@@ -1,0 +1,52 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="AlienHellRift"
+run/main_scene="res://Scenes/SceneHandler.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+config/icon="res://icon.png"
+
+[autoload]
+
+GameData="*res://Singletons/GameData.gd"
+AudioManager="*res://Singletons/AudioManager.gd"
+Fx="*res://Singletons/Fx.gd"
+Leaderboard="*res://Singletons/Leaderboard.gd"
+
+[display]
+
+window/size/viewport_width=1200
+window/size/viewport_height=800
+
+[gui]
+
+theme/custom_font="res://Assets/Fonts/PixelCustom/pixel_clean_zero.ttf"
+
+[layer_names]
+
+2d_render/layer_1="walls"
+2d_render/layer_2="player"
+2d_render/layer_3="enemies"
+2d_render/layer_4="coins"
+2d_render/layer_5="bullets"
+2d_physics/layer_1="walls"
+2d_physics/layer_2="player"
+2d_physics/layer_3="enemies"
+2d_physics/layer_4="coins"
+2d_physics/layer_5="bullets"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+environment/defaults/default_clear_color=Color(0.07, 0.02, 0.05, 1)

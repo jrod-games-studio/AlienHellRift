@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://dr7tnipqvksmw"]
+
+[ext_resource type="Texture2D" path="res://Assets/Maps/hell_floor.png" id="1_q76wm"]
+[ext_resource type="Texture2D" path="res://Assets/Tiles/wall2.png" id="2_gbt32"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0b4cb"]
+texture = ExtResource("2_gbt32")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/linear_velocity = Vector2(0, 0)
+0:0/0/physics_layer_0/angular_velocity = 0.0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_8e6pr"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 22
+sources/0 = SubResource("TileSetAtlasSource_0b4cb")
+
+[node name="Map1" type="Node2D"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+offset_right = 1960.0
+offset_bottom = 1280.0
+texture = ExtResource("1_q76wm")
+expand_mode = 1
+
+[node name="TileMap" type="TileMap" parent="."]
+position = Vector2(0, 3)
+tile_set = SubResource("TileSet_8e6pr")
+cell_quadrant_size = 64
+format = 2
+layer_0/tile_data = PackedInt32Array(0, 0, 0, 1, 0, 0, 2, 0, 0, 3, 0, 0, 4, 0, 0, 5, 0, 0, 6, 0, 0, 7, 0, 0, 8, 0, 0, 9, 0, 0, 10, 0, 0, 11, 0, 0, 12, 0, 0, 13, 0, 0, 14, 0, 0, 15, 0, 0, 16, 0, 0, 17, 0, 0, 18, 0, 0, 19, 0, 0, 20, 0, 0, 21, 0, 0, 22, 0, 0, 23, 0, 0, 24, 0, 0, 25, 0, 0, 26, 0, 0, 27, 0, 0, 28, 0, 0, 29, 0, 0, 30, 0, 0, 65566, 0, 0, 131102, 0, 0, 196638, 0, 0, 262174, 0, 0, 327710, 0, 0, 393246, 0, 0, 458782, 0, 0, 524318, 0, 0, 589854, 0, 0, 655390, 0, 0, 720926, 0, 0, 786462, 0, 0, 851998, 0, 0, 1245207, 0, 0, 1245206, 0, 0, 1245205, 0, 0, 1245204, 0, 0, 1245203, 0, 0, 1245202, 0, 0, 1245201, 0, 0, 1245200, 0, 0, 1245199, 0, 0, 1245198, 0, 0, 1245197, 0, 0, 1245196, 0, 0, 1245195, 0, 0, 1245194, 0, 0, 1245193, 0, 0, 1245192, 0, 0, 1245191, 0, 0, 1245190, 0, 0, 1245189, 0, 0, 1245188, 0, 0, 1245187, 0, 0, 1245186, 0, 0, 1245185, 0, 0, 1245184, 0, 0, 1179648, 0, 0, 1114112, 0, 0, 1048576, 0, 0, 983040, 0, 0, 917504, 0, 0, 851968, 0, 0, 786432, 0, 0, 720896, 0, 0, 655360, 0, 0, 524288, 0, 0, 458752, 0, 0, 393216, 0, 0, 327680, 0, 0, 262144, 0, 0, 196608, 0, 0, 131072, 0, 0, 65536, 0, 0, 1245208, 0, 0, 1245209, 0, 0, 1245210, 0, 0, 1245211, 0, 0, 1245212, 0, 0, 1245213, 0, 0, 1245214, 0, 0, 1179678, 0, 0, 917534, 0, 0, 983070, 0, 0, 1048606, 0, 0, 1114142, 0, 0, 589824, 0, 0, 262145, 0, 0)
+
+[node name="EnemySpawnArea" type="ReferenceRect" parent="."]
+offset_left = 63.0
+offset_top = 67.0
+offset_right = 1919.0
+offset_bottom = 1218.0

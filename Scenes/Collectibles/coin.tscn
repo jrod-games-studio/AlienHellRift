@@ -1,0 +1,12 @@
+[gd_scene load_steps=4 format=3 uid="uid://b6qhhgcb3172b"]
+
+[ext_resource type="Texture2D" path="res://Assets/HUD/coin.png" id="1_fqw32"]
+[ext_resource type="PackedScene" uid="uid://co8ulwcthxwm4" path="res://Scenes/Collectibles/collectible_base.tscn" id="1_wg6mr"]
+[ext_resource type="Script" path="res://Scenes/Collectibles/coin.gd" id="2_mo2e5"]
+
+[node name="CollectibleBase" instance=ExtResource("1_wg6mr")]
+script = ExtResource("2_mo2e5")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." index="1"]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_fqw32")

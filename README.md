@@ -1,0 +1,88 @@
+# AlienHellRift
+
+A Brotato-style arena survivor for Android, made with **Godot 4.6** (GL Compatibility renderer).
+Pick a hero, survive 20 waves of hell aliens, shop between waves, beat the two bosses, escape the Rift.
+
+## Story
+
+Four friends - **estrag0n, jrxd, donjimbo, voozaah** - open an interdimensional rift at a midnight
+gathering when JRXD's track *Rift Protocol* resonates with the brain rhythms Estrag0n had been measuring.
+Behind the tear is hell: a farm where the Hell Aliens harvest suffering. They won't let anybody leave.
+Full text: `Singletons/Content/story.gd` (intro, per-wave lines, per-hero endings, defeat text).
+
+Looks are conveyed by the sprites only; the texts hold personality and lore.
+
+| Hero | Background | Playstyle |
+|---|---|---|
+| **estrag0n** - The Mind-Walker | neuroscientist, ayahuasca / shamanic power, handpan player | long range, lucky, elemental |
+| **jrxd** - Dark Frequency | psytrance producer, neuroscientist, alien fan | glass cannon: damage, crits, fast fire |
+| **donjimbo** - The Acrobat | drum and bass fan, bass guitarist | very fast, dodgy, melee bonus |
+| **voozaah** - Gunhead Brute | horror-rap listener, loves the dark vibe | huge HP + armor, ranged power, slow |
+
+## Content (all data-driven, edit the tables)
+
+* `Singletons/Content/heroes.gd` - hero stats and bios
+* `Singletons/Content/weapons.gd` - 14 guns (shotgun pellets, piercing, burning, explosive...) and 11 melee weapons
+* `Singletons/Content/items.gd` - 46 passive items in 4 tiers
+* `Singletons/Content/enemies.gd` - 13 enemy types (chasers, chargers, shooters, splitters, summoner) + 2 bosses (waves 10 and 20), wave spawn pools
+* `Singletons/Content/story.gd` - all text
+
+Other systems:
+
+* **Levels & super powers** - XP comes from coins. Every level gives +1 max HP and one pick on the screen after the wave, but the pick only upgrades the hero's **super power** (range, interval, duration, ... max 8 picks per stat). Powers (`Singletons/Content/powers.gd`, `Scenes/Players/hero_power.gd`): estrag0n *Handpan Trance* (aura freezes enemies), jrxd *Alien Sympathy* (aura charms enemies to fight for him), donjimbo *Breakdance Whirl* (spinning damage), voozaah *Horror Rap* (enemies in hearing range explode).
+* **Weapon levels** - weapons have 4 levels (damage x1/1.5/2.25/3.4, faster, longer range; price rises per level). Buying a weapon you own levels it up instead of using a slot. With free slots the shop offers new weapons or upgrades; with all 6 slots full it only offers upgrades (`GameData.pick_weapon_offer`). Level shows as a coloured slot + badge.
+* **Power-ups** - enemies (always bosses) drop Rage (fire rate), Haste (speed), Shield (absorbs damage), Heal. Active boosts tint the hero, add a glowing aura and show on the HUD (`Scenes/Collectibles/powerup.gd`).
+* **Floors** - each wave recolours the floor/walls through `Scenes/Maps/palette.gdshader` (`Singletons/Content/palettes.gd`).
+* **Bosses** - boss HP scales with the player's estimated DPS (wave 10 ~22 s, final boss ~100 s of full damage) and both enrage in stages at 66% / 33% HP. Wave 10 lasts 150 s (ends early when the boss dies). Wave 20 is endless: kill the Tech Billionaire (a spider mech piloted by a cartoon head in a glass dome), then a portal opens where he died; walking into it plays the ending.
+* **Gore / juice** - `Singletons/Fx.gd`: pooled blood, gib and spark particles, floor splatter decals, screen shake, floating text.
+* **Audio** - `Singletons/AudioManager.gd` plays generated sounds from `Assets/Audio`. Every Button clicks automatically.
+* The "Secondary" tab in the stats screen is still an empty placeholder (unused secondary stats are a later decision).
+
+Shop rarity depends on the wave and on Luck. Sprites are in `Assets/` (heroes: `Assets/Heroes/<name>/sheet.png`,
+6x3 grid of 64x64 frames: idle x4, walk x6, attack x4).
+
+## Regenerating sprites and sounds
+
+All graphics (heroes, enemies, weapons, items, GUI, icon) and all sound effects are procedural.
+Edit the generators and run (needs Python with Pillow + numpy):
+
+    python3 tools/art/build_assets.py
+    python3 tools/audio/gen_sfx.py
+
+The only non-generated art is the JRod Games studio splash logo (`Assets/Logo`).
+
+## Testing without a display
+
+    godot --headless --fixed-fps 60 --path . tools/smoke_test.tscn -- <hero 1-4> <weapon id> <gun|melee> [frames]
+    godot --headless --fixed-fps 60 --path . tools/full_run.tscn -- <hero> <start wave> <seconds per wave>
+
+`full_run` plays waves back to back, shops and fights the bosses until the ending screen.
+`tools/screenshot.tscn` renders any screen to a PNG (needs a display, e.g. `xvfb-run`).
+
+## Godot 4.6 notes
+
+* The old Godot Git plugin was removed (git is used from the terminal).
+* `android/` (Gradle template from 4.1.1) and `AlienHellRift.apk` are leftovers from the old version;
+  the export preset does not use the Gradle build. Re-export the APK with Godot 4.6.
+
+
+## Menus, score and leaderboard
+
+* **Fonts** - the pixel font is the project default (`gui/theme/custom_font`), so every label uses it.
+* **Main menu** - Sound / Music toggles (saved in `user://settings.cfg`, see `AudioManager`), Highscores and About / Donate popups (`Scenes/UIScenes/menu_popups.gd`).
+* **Music** - drop `menu.ogg`, `game.ogg` (.mp3/.wav also work) into `Assets/Music/` and call `AudioManager.play_music("menu")` / `("game")`; the menu already requests `menu`.
+* **Donation template** - set `DONATE_URL_PAYPAL`, `DONATE_URL_OTHER` or wire Google Play Billing in `_on_donate_google()`; links live in `Singletons/Content/support.gd` and show "not connected yet" while empty.
+* **Score** - every kill gives points (tougher enemies, later waves and quick kill chains are worth more, bosses give a big bonus), +100 x wave per cleared wave and +10000 for escaping through the portal. It is shown on the HUD, the death screen and the story screens.
+* **Highscores** - submitted once per run when you die without reviving (Exit) or win wave 20. `Singletons/Leaderboard.gd` keeps a local top 10 on the device only (no Google Play dependency); the best score is shown in the menu.
+* **Revives** - 3 free revives per run (hearts under the HP bar, `GameData.revives_left`); after that `GameLost.gd::_watch_ad_then()` is the stub for a rewarded ad (currently grants the revive).
+* **Revive** - respawns you at a random map position far from the enemies.
+
+
+## Levels, performance and flow
+
+* **Random levels** (`Singletons/map_gen.gd`) - every wave builds a new layout: `rooms` (BSP rooms with wide doors), `hall` (long floors with staggered gaps), `church` (4-fold symmetric nave with pillars and chapels) or `grove` (mirrored pillar clusters). Waves 10 and 20 are completely open arenas. Unreachable pockets are filled in, the spawn area is always free.
+* **Destroyable props** (`Scenes/Props/prop.gd`, art in `tools/art/props.py`) - alien pods, hell blooms, tentacles, bone spikes, eye stalks and fungus block the way until shot or cut down; they drop coins and sometimes a heal. Weapons target them when no enemy is in range.
+* **Cheap combat** - enemies, bullets, enemy bullets and coins are plain `Node2D`s (no physics bodies). `Scenes/MainScenes/world.gd` provides the tile wall grid, props and a spatial hash for enemies; enemies still bounce back when hit (knockback + contact back-off) and softly push each other apart. At most 110 enemies are alive, coins older than 24 s or beyond 130 are credited silently.
+* **Boss levels** - wave 10 spawns few helpers, wave 20 has no timer; enemies are clamped to the arena so a boss can never leave it.
+* **Flow** - hero -> weapon -> wave 1 (the shop opens after every cleared wave, no shop before the first wave).
+* Tools: `tools/stress_test.tscn` (110 enemies + 130 coins, prints ms/frame), `tools/revive_test.tscn`, `tools/screenshot.tscn -- game out.png 2 100 "kind:church wide" 3` previews a layout.

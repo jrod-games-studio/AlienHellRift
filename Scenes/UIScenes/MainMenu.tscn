@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3 uid="uid://b3aovmvr32cck"]
+
+[ext_resource type="Script" path="res://Scenes/UIScenes/MainMenu.gd" id="1_how6t"]
+[ext_resource type="Texture2D" path="res://Assets/UI/button.png" id="1_wh447"]
+[ext_resource type="Texture2D" path="res://Assets/UI/button_pressed.png" id="2_6oktf"]
+
+[node name="main_menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_how6t")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09, 0.03, 0.07, 1)
+
+[node name="M1" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="M1"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="TextureButton" type="TextureButton" parent="M1/Control"]
+layout_mode = 2
+offset_left = -274.0
+offset_top = 337.0
+offset_right = 926.0
+offset_bottom = 1137.0
+texture_normal = ExtResource("1_wh447")
+texture_pressed = ExtResource("2_6oktf")
+
+[node name="Label" type="Label" parent="M1/Control/TextureButton"]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 34.0
+offset_right = 312.0
+offset_bottom = 113.0
+theme_override_font_sizes/font_size = 55
+text = "Start"
+
+[connection signal="pressed" from="M1/Control/TextureButton" to="." method="_on_texture_button_pressed"]

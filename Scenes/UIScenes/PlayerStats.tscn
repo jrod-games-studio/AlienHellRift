@@ -1,0 +1,238 @@
+[gd_scene load_steps=8 format=3 uid="uid://chlyusaxsmvoq"]
+
+[ext_resource type="Script" path="res://Scenes/UIScenes/PlayerStats.gd" id="1_e2fal"]
+[ext_resource type="Texture2D" path="res://Assets/UI/slot.png" id="2_30kr2"]
+[ext_resource type="Texture2D" path="res://Assets/UI/button.png" id="3_r1ah8"]
+[ext_resource type="Texture2D" path="res://Assets/UI/button_pressed.png" id="4_0xq3j"]
+
+[sub_resource type="Animation" id="Animation_kgyuj"]
+resource_name = "close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("M_Stats:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-500, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_kwlus"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("M_Stats:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-500, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_q14rf"]
+_data = {
+"close": SubResource("Animation_kgyuj"),
+"open": SubResource("Animation_kwlus")
+}
+
+[node name="PlayerStats" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_e2fal")
+
+[node name="M_Button" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="TextureButton" parent="M_Button"]
+modulate = Color(0, 0, 0, 0.745098)
+layout_mode = 2
+texture_normal = ExtResource("2_30kr2")
+stretch_mode = 0
+
+[node name="M_Stats" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -500.0
+offset_right = -500.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="M_Stats"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="M_Stats/HBoxContainer"]
+custom_minimum_size = Vector2(500, 0)
+layout_mode = 2
+
+[node name="BG" type="ColorRect" parent="M_Stats/HBoxContainer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="M_Stats/HBoxContainer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="M_Stats/HBoxContainer/Control/VBoxContainer"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="M_Stats/HBoxContainer/Control/VBoxContainer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Headline" type="RichTextLabel" parent="M_Stats/HBoxContainer/Control/VBoxContainer/Control/CenterContainer"]
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 30
+text = "Stats"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Control2" type="Control" parent="M_Stats/HBoxContainer/Control/VBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="M_Stats/HBoxContainer/Control/VBoxContainer/Control2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="M_Stats/HBoxContainer/Control/VBoxContainer/Control2/MarginContainer"]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="M_Stats/HBoxContainer/Control/VBoxContainer/Control2/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Primary" type="TextureButton" parent="M_Stats/HBoxContainer/Control/VBoxContainer/Control2/MarginContainer/HBoxContainer/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+texture_normal = ExtResource("3_r1ah8")
+texture_pressed = ExtResource("4_0xq3j")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="M_Stats/HBoxContainer/Control/VBoxContainer/Control2/MarginContainer/HBoxContainer/Control/Primary"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -13.0
+offset_right = 31.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Primary"
+
+[node name="Control2" type="Control" parent="M_Stats/HBoxContainer/Control/VBoxContainer/Control2/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Secondary" type="TextureButton" parent="M_Stats/HBoxContainer/Control/VBoxContainer/Control2/MarginContainer/HBoxContainer/Control2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+toggle_mode = true
+texture_normal = ExtResource("3_r1ah8")
+texture_pressed = ExtResource("4_0xq3j")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="Label" type="Label" parent="M_Stats/HBoxContainer/Control/VBoxContainer/Control2/MarginContainer/HBoxContainer/Control2/Secondary"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -13.0
+offset_right = 31.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Secondary"
+
+[node name="Control3" type="Control" parent="M_Stats/HBoxContainer/Control/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="M_Stats/HBoxContainer/Control/VBoxContainer/Control3"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="StatsGrid" type="GridContainer" parent="M_Stats/HBoxContainer/Control/VBoxContainer/Control3/MarginContainer"]
+layout_mode = 2
+
+[node name="Control2" type="Control" parent="M_Stats/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_q14rf")
+}
+
+[connection signal="pressed" from="M_Button/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="M_Stats/HBoxContainer/Control/VBoxContainer/Control2/MarginContainer/HBoxContainer/Control/Primary" to="." method="_on_primary_pressed"]
+[connection signal="pressed" from="M_Stats/HBoxContainer/Control/VBoxContainer/Control2/MarginContainer/HBoxContainer/Control2/Secondary" to="." method="_on_secondary_pressed"]
