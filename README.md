@@ -1,6 +1,6 @@
 # AlienHellRift
 
-A Brotato-style arena survivor for Android, made with **Godot 4.6** (GL Compatibility renderer).
+A Brotato-style arena survivor for Android, made with **Godot 4.7.2** (GL Compatibility renderer).
 Pick a hero, survive 20 waves of hell aliens, shop between waves, beat the two bosses, escape the Rift.
 
 ## Story
@@ -59,12 +59,28 @@ The only non-generated art is the JRod Games studio splash logo (`Assets/Logo`).
 `full_run` plays waves back to back, shops and fights the bosses until the ending screen.
 `tools/screenshot.tscn` renders any screen to a PNG (needs a display, e.g. `xvfb-run`).
 
-## Godot 4.6 notes
+## Godot 4.7 notes
 
+* Ported from 4.6.3 to **4.7.2**. No script or scene changes were needed: none of the 4.7 breaking
+  changes (RichTextLabel image units, AudioEffectSpectrumAnalyzer, input device ids, typed-return
+  overrides, antialiased lines) are used here. `smoke_test`, `full_run` (wave 1 to the ending),
+  `revive_test` and `stress_test` give the same results on 4.6.3 and 4.7.2.
 * The old Godot Git plugin was removed (git is used from the terminal).
-* `android/` (Gradle template from 4.1.1) and `AlienHellRift.apk` are leftovers from the old version;
-  the export preset does not use the Gradle build. Re-export the APK with Godot 4.6.
+* The stale 4.1.1 Gradle template in `android/` was removed. Android plugins need the Gradle build:
+  in the editor use **Project > Install Android Build Template...** (creates a fresh 4.7.2 `android/`),
+  then enable **Use Gradle Build** in the Android export preset.
+* `AlienHellRift.apk` is an old build; re-export it with Godot 4.7.2.
 
+## Ads (AdMob)
+
+* `Singletons/Ads.gd` (autoload `Ads`) wraps the `GodotAdMob` Android plugin, which is built in the separate
+  `GodotAndroidPlugins` Android Studio project and installed to `res://addons/GodotAdMob/`
+  (enable it in Project Settings > Plugins).
+* `GameLost.gd::_watch_ad_then()` calls `Ads.show_rewarded()`. The revive is granted only after the ad was
+  watched; without the plugin (editor, desktop, tests) or when no ad is available it is granted at once.
+* On start the plugin shows Google's consent form where the law requires it (EU/UK), then loads a rewarded ad.
+* Test ids are active. Before release: put your AdMob app id in `project.godot` > `[admob] android_app_id`,
+  your rewarded unit id in `Ads.REWARDED_ID`, and set `Ads.USE_TEST_ADS = false`.
 
 ## Menus, score and leaderboard
 
@@ -74,7 +90,7 @@ The only non-generated art is the JRod Games studio splash logo (`Assets/Logo`).
 * **Donation template** - set `DONATE_URL_PAYPAL`, `DONATE_URL_OTHER` or wire Google Play Billing in `_on_donate_google()`; links live in `Singletons/Content/support.gd` and show "not connected yet" while empty.
 * **Score** - every kill gives points (tougher enemies, later waves and quick kill chains are worth more, bosses give a big bonus), +100 x wave per cleared wave and +10000 for escaping through the portal. It is shown on the HUD, the death screen and the story screens.
 * **Highscores** - submitted once per run when you die without reviving (Exit) or win wave 20. `Singletons/Leaderboard.gd` keeps a local top 10 on the device only (no Google Play dependency); the best score is shown in the menu.
-* **Revives** - 3 free revives per run (hearts under the HP bar, `GameData.revives_left`); after that `GameLost.gd::_watch_ad_then()` is the stub for a rewarded ad (currently grants the revive).
+* **Revives** - 3 free revives per run (hearts under the HP bar, `GameData.revives_left`); after that `GameLost.gd::_watch_ad_then()` shows a rewarded ad through `Ads` (see Ads above).
 * **Revive** - respawns you at a random map position far from the enemies.
 
 

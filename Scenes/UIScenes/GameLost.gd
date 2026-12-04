@@ -35,7 +35,9 @@ func show_window():
 
 # TODO(ads): call the rewarded-ad plugin here and only grant the revive when the ad was completed.
 func _watch_ad_then(on_done):
-	on_done.call()
+	# Rewarded ad via the GodotAdMob plugin (Singletons/Ads.gd); without the
+	# plugin the revive is granted immediately, as before.
+	Ads.show_rewarded(on_done)
 
 func _update_revive_label():
 	var l = get_node_or_null("MarginContainer/VBoxContainer/Control2/ReviveButton/Label")
