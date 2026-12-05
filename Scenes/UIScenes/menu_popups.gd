@@ -42,6 +42,27 @@ static func show_about(parent):
 		v.custom_minimum_size.x = 420
 		credits.add_child(v)
 	box.add_child(credits)
+	# privacy policy link + Google's ad consent settings (required in the EEA / UK)
+	var prow = HBoxContainer.new()
+	prow.alignment = BoxContainer.ALIGNMENT_CENTER
+	prow.add_theme_constant_override("separation", 30)
+	box.add_child(prow)
+	if S.PRIVACY_URL != "":
+		var pl = LinkButton.new()
+		pl.text = Loc.t("Privacy policy")
+		pl.uri = S.PRIVACY_URL
+		pl.underline = LinkButton.UNDERLINE_MODE_ALWAYS
+		pl.add_theme_font_size_override("font_size", 22)
+		pl.add_theme_color_override("font_color", Color(0.55, 0.85, 1.0))
+		prow.add_child(pl)
+	if Ads.privacy_options_required():
+		var ap = LinkButton.new()
+		ap.text = Loc.t("Ad privacy settings")
+		ap.underline = LinkButton.UNDERLINE_MODE_ALWAYS
+		ap.add_theme_font_size_override("font_size", 22)
+		ap.add_theme_color_override("font_color", Color(0.55, 0.85, 1.0))
+		ap.pressed.connect(func(): Ads.show_privacy_options())
+		prow.add_child(ap)
 	var spacer = Control.new()
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(spacer)

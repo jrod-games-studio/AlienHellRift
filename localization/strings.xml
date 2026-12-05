@@ -44,6 +44,8 @@
     <string name="t_8f7f4c1ce7a4">"About"</string>
     <!-- MainMenu.gd -->
     <string name="t_780268554dec">"About / Donate"</string>
+    <!-- menu_popups.gd -->
+    <string name="t_3d9f9267b5b5">"Ad privacy settings"</string>
     <!-- dress -->
     <string name="t_3a5f3a4432a4">"Alien"</string>
     <!-- item 4 -->
@@ -474,6 +476,8 @@
     <string name="t_eedcac09afad">"Plasma Tendril"</string>
     <!-- PlayerStats.gd -->
     <string name="t_074de7e7c226">"Primary"</string>
+    <!-- menu_popups.gd -->
+    <string name="t_56c34c6410dd">"Privacy policy"</string>
     <!-- credits -->
     <string name="t_e6f43c40ab1c">"Programming"</string>
     <!-- hero 2 -->

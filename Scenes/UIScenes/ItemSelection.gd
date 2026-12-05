@@ -81,8 +81,8 @@ func _small_label(text, size = 20, color = Color(1.0, 0.75, 0.45)):
 
 func _build():
 	# top bar: stats button left, money right
-	var stats_btn = UIKit.button(Loc.t("Stats"), Vector2(200, 54), 26)
-	stats_btn.position = Vector2(18, 18)
+	var stats_btn = UIKit.icon_button(load("res://Assets/UI/button_square.png"), load("res://Assets/UI/button_square_pressed.png"), Loc.t("Stats"))
+	stats_btn.position = Vector2(18, 14)
 	stats_btn.pressed.connect(_on_button_player_stats_pressed)
 	add_child(stats_btn)
 	var money_row = HBoxContainer.new()

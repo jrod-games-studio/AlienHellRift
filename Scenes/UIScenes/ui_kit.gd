@@ -19,14 +19,16 @@ static func _box(tex, margin = 20):
 	sb.content_margin_right = 12
 	return sb
 
-static func _cap_box(tex):
+static func _cap_box(tex, h = 80.0):
 	# capsule button: full round caps (40 px) left/right, only a thin stretchable band in the middle
 	var sb = StyleBoxTexture.new()
 	sb.texture = tex
 	sb.texture_margin_left = 40
 	sb.texture_margin_right = 40
-	sb.texture_margin_top = 34
-	sb.texture_margin_bottom = 34
+	# top + bottom border must not be taller than the button, else the 9-slice overlaps (artefacts)
+	var mv = min(34, int(h / 2.0) - 1)
+	sb.texture_margin_top = mv
+	sb.texture_margin_bottom = mv
 	sb.content_margin_left = 22
 	sb.content_margin_right = 22
 	# own small padding, otherwise the 34 px texture margins would force every button to >= 96 px height
@@ -44,13 +46,23 @@ static func button(text, size = Vector2(260, 72), font_size = 30):
 	b.add_theme_color_override("font_pressed_color", Color(1, 0.85, 0.6))
 	b.add_theme_color_override("font_outline_color", Color(0.2, 0.0, 0.05))
 	b.add_theme_constant_override("outline_size", 5)
-	var normal = _cap_box(BUTTON_S_TEX)
-	var pressed = _cap_box(BUTTON_S_PRESSED_TEX)
+	var normal = _cap_box(BUTTON_S_TEX, size.y)
+	var pressed = _cap_box(BUTTON_S_PRESSED_TEX, size.y)
 	b.add_theme_stylebox_override("normal", normal)
 	b.add_theme_stylebox_override("hover", normal)
 	b.add_theme_stylebox_override("pressed", pressed)
 	b.add_theme_stylebox_override("focus", normal)
 	b.add_theme_stylebox_override("disabled", normal)
+	return b
+
+# square icon button drawn at its final pixel size (never stretched)
+static func icon_button(normal_tex, pressed_tex, tooltip = ""):
+	var b = TextureButton.new()
+	b.texture_normal = normal_tex
+	b.texture_pressed = pressed_tex
+	b.texture_hover = normal_tex
+	b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	b.tooltip_text = tooltip
 	return b
 
 static func label(text, size = 28, color = Color(0.96, 0.88, 0.8), align = HORIZONTAL_ALIGNMENT_CENTER):

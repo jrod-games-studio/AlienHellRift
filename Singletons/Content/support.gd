@@ -12,7 +12,7 @@ const DEVELOPER = "commanderjrod51"
 const DONATE_URL_PAYPAL = ""
 const DONATE_URL_OTHER = ""
 const GOOGLE_PLAY_DONATION_SKU = ""
-const PRIVACY_URL = ""
+const PRIVACY_URL = "https://jrod-games-studio.github.io/AlienHellRift/privacy.html"
 const CONTACT = ""
 
 const CREDITS = [

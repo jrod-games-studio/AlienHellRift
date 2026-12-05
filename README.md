@@ -123,6 +123,17 @@ The only non-generated art is the JRod Games studio splash logo (`Assets/Logo`).
   pops next to the bar ("+8" / "-5"), the hero flashes and sparkles. "Stats" still shows every stat as numbers.
 * `tools/screenshot.tscn -- shop out.png <hero> <frames> buy` renders the shop with items and a purchase in flight.
 
+## Store listing and website
+
+* `store/` - everything for the Play Console: `listing.md` (title, short + full description in English and German,
+  category, content rating, data safety answers), `icon/` (512 store icon, SVG, more sizes),
+  `feature_graphic_1024x500.png` and eight 1920x1080 `screenshots/`. Regenerate icons and feature graphic with
+  `python3 tools/art/store_assets.py`.
+* `Assets/Icon/` - Android launcher icons (192 + adaptive 432 foreground / background / monochrome), set in the export preset.
+* `docs/` - the website for GitHub Pages (Settings > Pages > Deploy from branch `main`, folder `/docs`):
+  game page, privacy policy (English + German) and imprint. Fill in the `[placeholders]` (name, address, e-mail).
+  The About popup links to `SupportData.PRIVACY_URL` and shows Google's "Ad privacy settings" where required.
+
 ## Menus, score and leaderboard
 
 * **Fonts** - the pixel font is the project default (`gui/theme/custom_font`), so every label uses it.

@@ -91,6 +91,58 @@ def button(pressed, h=38, scale=4):
     return upscale(im, scale)
 
 
+def square_button(pressed, n=30, scale=2):
+    """Square icon button (shop "Stats"): same sunset gradient and edge as the hexagon buttons, a bar-chart glyph.
+    Drawn at its final size, so it is never stretched (no 9-slice artefacts)."""
+    if pressed:
+        c0, c1, edge = (200, 70, 80), (70, 40, 120), (255, 160, 70)
+    else:
+        c0, c1, edge = (255, 150, 60), (110, 52, 150), (255, 220, 110)
+    N = n + 2
+    im = Image.new('RGBA', (N, N), (0, 0, 0, 0))
+    px_ = im.load()
+    for y in range(n):
+        for x in range(n):
+            if (x in (0, n - 1)) and (y in (0, n - 1)):
+                continue                                   # 1px chamfered corners
+            if x in (0, 1, n - 2, n - 1) or y in (0, 1, n - 2, n - 1):
+                col = edge
+            else:
+                t = round(((x / n) * 0.55 + (y / n) * 0.45) * 9) / 9.0
+                col = mix(c0, c1, t)
+            px_[x + 1, y + 1] = (*[int(v) for v in col], 255)
+    # bar chart: three bars + base line, light with a dark outline
+    off = 1 if pressed else 0
+    bars = [(8, 18), (14, 11), (20, 15)]                    # (x, top)
+    for bx, top in bars:
+        for y in range(top + off, 23 + off):
+            for x in range(bx, bx + 4):
+                px_[x, y] = (255, 246, 220, 255)
+    for x in range(6, 26):
+        px_[x, 23 + off] = (255, 246, 220, 255)
+    base = im.copy()
+    bp = base.load()
+    for y in range(N):
+        for x in range(N):
+            if bp[x, y][:3] == (255, 246, 220):
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < N and 0 <= ny < N and bp[nx, ny][:3] != (255, 246, 220) and bp[nx, ny][3] > 0:
+                        px_[nx, ny] = (60, 18, 40, 255)
+    # dark outline around the whole button
+    base = im.copy()
+    bp = base.load()
+    for y in range(N):
+        for x in range(N):
+            if bp[x, y][3] == 0:
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < N and 0 <= ny < N and bp[nx, ny][3] > 0:
+                        px_[x, y] = (*OUT, 255)
+                        break
+    return upscale(im, scale)
+
+
 def panel_bg(size, scale):
     w, h = size
     S = panel(w - 2, h - 2, (46, 16, 36), (28, 8, 24), (120, 40, 50), (74, 28, 50), None, corner=2)
@@ -203,6 +255,8 @@ def build(root):
     sv(button(True), 'UI', 'button_pressed.png')
     sv(button(False, 38, 2), 'UI', 'button_s.png')
     sv(button(True, 38, 2), 'UI', 'button_s_pressed.png')
+    sv(square_button(False), 'UI', 'button_square.png')
+    sv(square_button(True), 'UI', 'button_square_pressed.png')
     sv(panel_bg((128, 40), 4), 'UI', 'panel.png')
     sv(slot_bg(), 'UI', 'slot.png')
     f, o = hp_bars()
