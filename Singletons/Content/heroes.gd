@@ -62,4 +62,20 @@ const HEROES := {
 		"items": [],
 		"guns": [2],
 	},
+	# locked until the player watched a rewarded ad (GameData.LOCKED_HEROES); not part of the story
+	"5": {
+		"name": "VMaschine",
+		"title": "The Soul Inhaler",
+		"folder": "vmaschine",
+		"bio": "Was playing samples from her hardware synth into JRXD's set when the Rift pulled her in too. Dances through hell like it is a dancefloor.",
+		"perk": "Flower Power: melee expert, quick and hard to hit, weak with guns.",
+		"hp_max": -4,
+		"speed": 15,
+		"dodge": 10,
+		"melee_damage": 6,
+		"attack_speed": 10,
+		"ranged_damage": -4,
+		"items": [],
+		"guns": [],
+	},
 }

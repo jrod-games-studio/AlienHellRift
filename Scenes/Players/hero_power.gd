@@ -77,6 +77,73 @@ func _cast(player):
 			Fx.float_text(pos + Vector2(0, -50), Loc.t("HORROR RAP"), Color(1.0, 0.3, 0.35))
 			for e in _enemies_in_range(v("range")):
 				e.doom(randf_range(0.5, 1.1), v("damage"), v("blast"))
+		"5":
+			# Soul Inhale: the nearest souls fly into VMaschine, their bodies die and their life heals her
+			var targets = _enemies_in_range(v("range"))
+			targets.sort_custom(func(a, b): return a.global_position.distance_squared_to(pos) < b.global_position.distance_squared_to(pos))
+			Fx.ring(pos, v("range"), Color(1.0, 0.45, 0.65), 0.8)
+			AudioManager.play("power_inhale", 0.0, 1.0, 0.03)
+			Fx.float_text(pos + Vector2(0, -50), Loc.t("SOUL INHALE"), Color(1.0, 0.6, 0.75))
+			for i in range(min(int(v("souls")), targets.size())):
+				_inhale(targets[i], player, i * 0.08)
+
+const INHALE_TIME = 0.55
+
+func _inhale(e, player, delay):
+	# bosses are too big to swallow: they only lose a piece of their soul
+	if e.data.get("boss", false):
+		_soul_wisps(e.global_position, player, delay)
+		e.on_hit(v("heal") * 15.0)
+		return
+	e.freeze(INHALE_TIME + delay + 0.2, 0.0)
+	e.flag_indicator_over = false          # weapons and powers ignore it from now on
+	_soul_wisps(e.global_position, player, delay)
+	var tw = e.create_tween()
+	tw.tween_interval(delay)
+	tw.tween_property(e, "modulate", Color(0.55, 1.0, 1.0, 0.35), 0.15)
+	tw.tween_property(e, "scale", e.scale * 0.15, INHALE_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_method(func(t): _pull(e, player, t), 0.0, 1.0, INHALE_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tw.tween_callback(func(): _swallow(e, player))
+
+func _pull(e, player, t):
+	if is_instance_valid(e) and is_instance_valid(player):
+		e.global_position = e.global_position.lerp(player.global_position, t * 0.35)
+
+func _swallow(e, player):
+	if not is_instance_valid(e) or e.dead:
+		return
+	e.on_die()
+	if is_instance_valid(player) and player.is_inside_tree():
+		var heal = int(v("heal"))
+		player.hp = min(player.hp + heal, player.stats["hp_max"])
+		Fx.pickup(player.global_position, Color(1.0, 0.5, 0.7))
+		Fx.float_text(player.global_position + Vector2(randf_range(-20, 20), -30), "+" + str(heal) + " HP", Color(1.0, 0.6, 0.75))
+
+# a few ghostly lights stream from the enemy into her
+func _soul_wisps(from, player, delay):
+	var scene = get_tree().current_scene
+	if scene == null:
+		return
+	for k in range(4):
+		var g = Sprite2D.new()
+		g.texture = Fx.glow_texture()
+		g.scale = Vector2.ONE * randf_range(0.25, 0.4)
+		g.modulate = Color(0.7, 1.0, 1.0, 0.0) if k % 2 == 0 else Color(1.0, 0.6, 0.85, 0.0)
+		g.z_index = 40
+		g.global_position = from + Vector2(randf_range(-14, 14), randf_range(-24, 4))
+		scene.add_child(g)
+		var start = g.global_position
+		var side = Vector2(randf_range(-60, 60), randf_range(-50, 10))
+		var tw = g.create_tween()
+		tw.tween_interval(delay + k * 0.06)
+		tw.tween_property(g, "modulate:a", 0.9, 0.1)
+		var fly = func(t):
+			if is_instance_valid(player) and is_instance_valid(g):
+				var target = player.global_position + Vector2(0, -18)
+				g.global_position = start.lerp(target, t) + side * sin(t * PI) * (1.0 - t)
+				g.scale = Vector2.ONE * lerp(0.4, 0.1, t)
+		tw.tween_method(fly, 0.0, 1.0, INHALE_TIME).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		tw.tween_callback(g.queue_free)
 
 func _spin(delta, player):
 	spin_t -= delta

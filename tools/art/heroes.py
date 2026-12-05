@@ -75,6 +75,28 @@ def legs(S, spec, pose, pants, pants_sh, shoe, shoe_hi, shoe_sole=None):
                shoe, shade_of(shoe), shoe_hi)
 
 
+def leg_masks(S, spec, pose):
+    """mask of each leg (same geometry as legs()) -> [(mask, hip_y, foot_y, foot_x, lift)]"""
+    hip_y = spec['hip_y'] + round(pose['bob'])
+    out = []
+    for side, key in ((-1, 'foot_l'), (1, 'foot_r')):
+        fx, lift = pose[key]
+        x0 = CX + side * spec['hip_w'] + pose.get('sx', 0)
+        x1 = CX + side * spec['hip_w'] + fx
+        y1 = GROUND - 3 - lift
+        m = S.mask(lambda d, f, x0=x0, x1=x1, y1=y1: limb(d, x0, hip_y, x1, y1, spec['leg_w'], f))
+        out.append((m, hip_y, y1, x1, lift))
+    return out
+
+
+def striped(S, m, y0, y1, ca, cb):
+    """vertical 1px stripes inside mask m between rows y0..y1 (knee socks)"""
+    ys, xs = np.mgrid[0:S.h, 0:S.w]
+    band = m & (ys >= y0) & (ys <= y1)
+    S.fill(band & (xs % 2 == 0), ca)
+    S.fill(band & (xs % 2 == 1), cb)
+
+
 def torso_mask(S, spec, pose, top_extra=0):
     sh_y = spec['sh_y'] + round(pose['bob'])
     bot = spec['hip_y'] + round(pose['bob'])
@@ -279,8 +301,8 @@ def aura(S, pose, spec, col, core):
 
 # ---------------------------------------------------------- hero: jrxd ---
 JRXD = dict(
-    name='jrxd', head_y=15, head_rx=6, head_ry=7, sh_y=24, sh_w=8, waist_w=7, hip_y=38, hip_w=5,
-    leg_w=8, arm_w=4, arm_len=13, shoe_w=8)
+    name='jrxd', head_y=15, head_rx=6, head_ry=7, sh_y=24, sh_w=8, waist_w=7, hip_y=38, hip_w=4,
+    leg_w=4, arm_w=4, arm_len=13, shoe_w=7)
 
 
 BLEACH = [(176, 160, 176), (130, 150, 190), (196, 128, 120), (210, 200, 205)]
@@ -305,7 +327,7 @@ def bleach(S, clip, sxo, side, hb, seed=1, pants=False):
 def draw_jrxd(pose):
     spec = JRXD
     S = Spr(W, H)
-    S.tagmap = {(58, 38, 28): 1, (34, 30, 46): 2, (62, 58, 92): 3}
+    S.tagmap = {(58, 38, 28): 1, (34, 30, 46): 2, (44, 40, 58): 3}
     skin, skin_sh = (222, 174, 142), (176, 130, 112)
     hair = (58, 38, 28)
     neon = (90, 255, 120)
@@ -317,29 +339,11 @@ def draw_jrxd(pose):
     hx = CX + sxo + pose.get('lean', 0) // 2
     hy = spec['head_y'] + bob
     hb = spec['hip_y'] + bob
-    PANTS, PANTS_SH = (62, 58, 92), (30, 26, 52)
-    legs(S, spec, pose, PANTS, PANTS_SH, (58, 190, 170), (160, 240, 225))
-    # super baggy, low-slung pants: two wide balloon legs that bunch up over the shoes (no belt, no band)
-    PANTS_HI = (84, 78, 118)
-    for side, key in ((-1, 'foot_l'), (1, 'foot_r')):
-        fx, lift = pose[key]
-        c0 = CX + sxo + side * 5
-        c1 = CX + side * 5 + fx
-        ytop = hb + 2
-        ybot = GROUND - 5 - lift
-        ymid = (ytop + ybot) // 2 + 1
-        def leg_poly(d, f, c0=c0, c1=c1, ytop=ytop, ymid=ymid, ybot=ybot):
-            poly(d, [(c0 - 6, ytop), (c0 + 6, ytop), (c0 + side * 1 + 8, ymid), (c1 + 7, ybot), (c1 - 7, ybot), (c0 + side * 1 - 8, ymid)], f)
-        pm = S.part(leg_poly, PANTS, PANTS_SH, PANTS_HI, rim=1)
-        # heavy folds
-        for k, yy in enumerate((ymid - 3, ymid + 1, ybot - 3)):
-            xx = c0 if k < 2 else c1
-            S.paint(lambda d, f, xx=xx, yy=yy: rect(d, xx - 4, yy, xx - 1, yy, f), PANTS_SH)
-            S.paint(lambda d, f, xx=xx, yy=yy: rect(d, xx + 1, yy + 1, xx + 4, yy + 1, f), PANTS_SH)
-        S.paint(lambda d, f, c0=c0, ytop=ytop, ymid=ymid: rect(d, c0 + side * 4, ytop + 2, c0 + side * 4, ymid, f), PANTS_SH)   # side seam
-        # cuff bunched over the shoe
-        S.paint(lambda d, f, c1=c1, ybot=ybot: rect(d, c1 - 6, ybot - 1, c1 + 6, ybot, f), PANTS_SH)
-    # bluish / greenish striped socks
+    # black shorts over bare thighs, knee-high neon-green / black striped socks, short blue sneaker socks on top
+    legs(S, spec, pose, skin, skin_sh, (58, 190, 170), (160, 240, 225))
+    for m, hip_y, y1, x1, lift in leg_masks(S, spec, pose):
+        knee = hip_y + int((y1 - hip_y) * 0.5)
+        striped(S, m, knee, y1 - 2, (90, 255, 120), (16, 14, 22))
     for side, key in ((-1, 'foot_l'), (1, 'foot_r')):
         fx, lift = pose[key]
         x1 = CX + side * spec['hip_w'] + fx
@@ -347,6 +351,16 @@ def draw_jrxd(pose):
         sw = spec['shoe_w']
         S.paint(lambda d, f, x1=x1, sy=sy, sw=sw: rect(d, x1 - sw // 2, sy - 3, x1 + sw // 2 + 1, sy - 3, f), (70, 120, 235))
         S.paint(lambda d, f, x1=x1, sy=sy, sw=sw: rect(d, x1 - sw // 2, sy - 1, x1 + sw // 2 + 1, sy - 1, f), (70, 120, 235))
+        S.paint(lambda d, f, x1=x1, sy=sy, sw=sw: rect(d, x1 - sw // 2 + 1, sy - 5, x1 + sw // 2, sy - 5, f), (70, 120, 235))
+    SHORTS, SHORTS_SH = (44, 40, 58), (20, 16, 30)
+    for side, key in ((-1, 'foot_l'), (1, 'foot_r')):
+        fx, lift = pose[key]
+        c0 = CX + sxo + side * spec['hip_w']
+        c1 = CX + side * spec['hip_w'] + fx // 2
+        S.part(lambda d, f, c0=c0, c1=c1: poly(d, [(c0 - 4, hb - 1), (c0 + 4, hb - 1), (c1 + 4 + side, hb + 5), (c1 - 4 + side, hb + 5)], f),
+               SHORTS, SHORTS_SH, (70, 64, 92))
+        S.paint(lambda d, f, c1=c1: rect(d, c1 - 3 + side, hb + 4, c1 + 3 + side, hb + 4, f), SHORTS_SH)       # hem
+    S.part(lambda d, f: rect(d, CX + sxo - 8, hb - 3, CX + sxo + 8, hb + 2, f), SHORTS, SHORTS_SH, (70, 64, 92))
     # torso: regular t-shirt
     tm = torso_mask(S, spec, pose)
     S.part(tm, black, black_sh, (62, 56, 84))
@@ -596,21 +610,116 @@ def draw_voozaah(pose):
     return S.image()
 
 
+# ------------------------------------------------------ hero: vmaschine --
+# About one head smaller than jrxd (same canvas scale in game), slim female figure.
+VMASCHINE = dict(
+    name='vmaschine', head_y=23, head_rx=5, head_ry=6, sh_y=30, sh_w=5, waist_w=3, hip_y=43, hip_w=3,
+    leg_w=3, arm_w=2, arm_len=10, shoe_w=4)
+
+VM_HAIR, VM_HAIR_HI = (236, 206, 112), (255, 238, 170)
+VM_NET = (255, 112, 104)          # neon orange / pink fishnet top
+VM_SKIRT, VM_SKIRT_SH = (30, 26, 38), (12, 10, 18)
+
+
+def draw_vmaschine(pose):
+    spec = VMASCHINE
+    S = Spr(W, H)
+    S.tagmap = {VM_HAIR: 1, VM_NET: 2, VM_SKIRT: 3}
+    skin, skin_sh = (246, 238, 234), (210, 196, 200)          # almost white
+    black, black_hi = (18, 14, 22), (70, 62, 80)
+    bob = round(pose['bob'])
+    sxo = pose.get('sx', 0)
+    hb = spec['hip_y'] + bob
+    sy = spec['sh_y'] + bob
+    # legs: bare thighs, knee-high orange / black striped socks, black boots
+    legs(S, spec, pose, skin, skin_sh, black, black_hi)
+    for m, hip_y, y1, x1, lift in leg_masks(S, spec, pose):
+        knee = hip_y + int((y1 - hip_y) * 0.5)
+        striped(S, m, knee, y1 - 2, (255, 128, 30), (16, 12, 18))
+    for side, key in ((-1, 'foot_l'), (1, 'foot_r')):           # boot shafts
+        fx, lift = pose[key]
+        x1 = CX + side * spec['hip_w'] + fx
+        bt = GROUND - lift
+        S.part(lambda d, f, x1=x1, bt=bt: rect(d, x1 - 2, bt - 5, x1 + 1, bt - 3, f), black, (6, 4, 10), black_hi)
+    # hourglass torso: shoulders, narrow waist, round hips
+    wy = sy + 8
+    def body(d, f):
+        poly(d, [(CX + sxo - spec['sh_w'], sy), (CX + sxo + spec['sh_w'], sy), (CX + sxo + 3, wy), (CX + sxo + 6, hb), (CX + sxo - 6, hb), (CX + sxo - 3, wy)], f)
+        ell(d, CX + sxo, sy + 1, spec['sh_w'], 2, f)
+        ell(d, CX + sxo, hb - 1, 5, 2, f)
+    tm = S.part(body, skin, skin_sh, light_of(skin, 0.1))
+    # black bra
+    for sgn in (-1, 1):
+        S.part(lambda d, f, sgn=sgn: ell(d, CX + sxo + sgn * 2, sy + 3, 1.6, 1.6, f), black, (6, 4, 10), black_hi)
+    S.paint(lambda d, f: rect(d, CX + sxo - 4, sy + 4, CX + sxo + 4, sy + 4, f), black)
+    S.px(CX + sxo - 3, sy + 1, black); S.px(CX + sxo + 3, sy + 1, black); S.px(CX + sxo - 3, sy + 2, black); S.px(CX + sxo + 3, sy + 2, black)  # straps
+    # neon fishnet top over everything from the shoulders to the waist (diagonal net)
+    ys, xs = np.mgrid[0:H, 0:W]
+    net = ((xs + ys) % 4 == 0) | ((xs - ys) % 4 == 0)
+    bra = (S.img[:, :, 0] < 40) & (S.img[:, :, 3] > 0)
+    S.paint(tm & net & (ys <= hb - 3) & ~bra, VM_NET)
+    S.paint(lambda d, f: rect(d, CX + sxo - 4, hb - 3, CX + sxo + 4, hb - 3, f), VM_NET)     # hem
+    # short flared black skirt with pleats
+    S.part(lambda d, f: poly(d, [(CX + sxo - 6, hb - 2), (CX + sxo + 6, hb - 2), (CX + sxo + 8, hb + 3), (CX + sxo - 8, hb + 3)], f),
+           VM_SKIRT, VM_SKIRT_SH, (64, 56, 78))
+    for k in (-4, 0, 4):
+        S.px(CX + sxo + k, hb + 1, VM_SKIRT_SH); S.px(CX + sxo + k, hb + 2, VM_SKIRT_SH)
+    # slim bare arms, black nails
+    def nails(S_, sxp, sh_y, elbow, hand, side):
+        S_.px(int(round(hand[0])), int(round(hand[1])) + 2, (20, 10, 20))
+    arms(S, spec, pose, skin, skin_sh, skin, skin_sh, sleeve_len=1.0, tattoo=nails)
+    # net on the upper arms too
+    for side in (-1, 1):
+        sxp = CX + sxo + side * (spec['sh_w'] - 1)
+        S.paint(lambda d, f, sxp=sxp: limb(d, sxp, sy + 2, sxp + side * 2, sy + 5, 2, f), VM_NET, clip=net)
+    # head
+    hx, hy = head(S, spec, pose, skin, skin_sh)
+    # undercut: shaved, slightly darker sides; longer blond hair on top swept to one side with a fringe
+    sides = mix(skin, VM_HAIR, 0.35)
+    S.paint(lambda d, f: (rect(d, hx - 5, hy - 3, hx - 4, hy + 1, f), rect(d, hx + 4, hy - 3, hx + 5, hy + 1, f)), sides)
+    S.part(lambda d, f: (ell(d, hx, hy - 4, 5, 3, f), rect(d, hx - 4, hy - 6, hx + 4, hy - 4, f)), VM_HAIR, shade_of(VM_HAIR, 0.25), VM_HAIR_HI)
+    sweep_ = pose.get('lean', 0) // 2
+    S.part(lambda d, f: poly(d, [(hx - 5, hy - 6), (hx + 1, hy - 9), (hx + 6 + sweep_, hy - 8), (hx + 6 + sweep_, hy - 4), (hx + 2, hy - 2), (hx - 3, hy - 3)], f),
+           VM_HAIR, shade_of(VM_HAIR, 0.25), VM_HAIR_HI)
+    for k in range(-2, 5):                                       # strand texture
+        S.px(hx + k, hy - 7 + (k % 2), VM_HAIR_HI)
+    S.px(hx + 4, hy - 2, VM_HAIR); S.px(hx + 5, hy - 2, VM_HAIR); S.px(hx + 5, hy - 1, shade_of(VM_HAIR, 0.25))   # fringe tip
+    # face: dark lined eyes with lashes, small nose, dark lips
+    ey = hy + 1
+    if pose.get('blink'):
+        for k in (-3, -2, 2, 3):
+            S.px(hx + k, ey, (40, 20, 30))
+    else:
+        for sgn in (-1, 1):
+            S.px(hx + sgn * 2, ey, (250, 250, 250)); S.px(hx + sgn * 3, ey, (60, 150, 200))
+            S.px(hx + sgn * 2, ey - 1, (20, 10, 20)); S.px(hx + sgn * 3, ey - 1, (20, 10, 20)); S.px(hx + sgn * 4, ey - 2, (20, 10, 20))   # liner + lash
+    S.px(hx, hy + 3, skin_sh)
+    S.px(hx - 1, hy + 4, (200, 60, 100)); S.px(hx, hy + 4, (200, 60, 100))
+    if pose['flash']:
+        aura(S, pose, spec, (255, 110, 150), (255, 220, 160))
+    S.outline(OUT)
+    global LAST_REG
+    LAST_REG = S.reg.copy()
+    return S.image()
+
+
 HEROES = {
     'estrag0n': (draw_estragon, dict(bob_amp=1, swing=3, lift=2, sway=0)),
     'jrxd': (draw_jrxd, dict(bob_amp=2, swing=3, lift=3, sway=1)),
     'donjimbo': (draw_donjimbo, dict(bob_amp=4, swing=4, lift=4, sway=0)),
     'voozaah': (draw_voozaah, dict(bob_amp=2, swing=2, lift=2, sway=2)),
+    'vmaschine': (draw_vmaschine, dict(bob_amp=2, swing=3, lift=3, sway=2)),
 }
 
 
 TAGS = {   # base colour of every recolourable region per hero (hair, top/outfit, pants)
     'estrag0n': {'hair': (58, 38, 28), 'top': (58, 36, 64), 'pants': (26, 18, 36)},
-    'jrxd': {'hair': (58, 38, 28), 'top': (34, 30, 46), 'pants': (62, 58, 92)},
+    'jrxd': {'hair': (58, 38, 28), 'top': (34, 30, 46), 'pants': (44, 40, 58)},
     'donjimbo': {'hair': (176, 122, 90), 'top': (255, 190, 214), 'pants': (242, 240, 232)},
     'voozaah': {'hair': (232, 220, 196), 'top': (46, 18, 30), 'pants': (30, 12, 24)},
+    'vmaschine': {'hair': VM_HAIR, 'top': VM_NET, 'pants': VM_SKIRT},
 }
-SPECS = {'estrag0n': ESTRAGON, 'jrxd': JRXD, 'donjimbo': DONJIMBO, 'voozaah': VOOZAAH}
+SPECS = {'estrag0n': ESTRAGON, 'jrxd': JRXD, 'donjimbo': DONJIMBO, 'voozaah': VOOZAAH, 'vmaschine': VMASCHINE}
 
 
 def hero_frames(name, with_meta=False):

@@ -75,4 +75,8 @@ static func melees() -> Dictionary:
 		"9": melee("Alien Claws", 40, 2, 4, 110, 0.2, true, {"melee_damage": 100}),
 		"10": melee("Rift Whip", 55, 3, 7, 320, 0.6, true, {"melee_damage": 80, "elemental_damage": 60}, {"hits": 2}),
 		"11": melee("Warden's Axe", 75, 4, 18, 190, 0.7, true, {"melee_damage": 120}, {"hits": 2, "knockback": 120}),
+		# flower sticks (devil sticks) - VMaschine's speciality
+		"12": melee("Flower Sticks", 25, 1, 4, 170, 0.4, true, {"melee_damage": 100}, {"hits": 2, "desc": "Devil sticks with flower tassels. Every spin hits two enemies."}),
+		"13": melee("Neon Flower Sticks", 48, 2, 6, 190, 0.35, true, {"melee_damage": 100, "elemental_damage": 50}, {"hits": 3, "desc": "Glowing sticks that hit three enemies at once."}),
+		"14": melee("Hellbloom Sticks", 70, 3, 9, 210, 0.3, true, {"melee_damage": 110, "attack_speed": 30}, {"hits": 3, "knockback": 90, "desc": "Burning blossoms. Fast, wide and they push enemies away."}),
 	}

@@ -130,11 +130,27 @@ def melee_blade(kind):
     elif kind == 'axe':
         S.part(lambda d, f: line(d, f, 5, 28, 21, 12, 2), (120, 80, 56), False, False)
         S.part(lambda d, f: poly(d, [(14, 5), (27, 2), (27, 14), (18, 16)], f), (180, 190, 210), rim=2)
+    elif kind.startswith('flowersticks'):
+        # flower sticks (devil sticks): centre stick with flower tassels on both ends + two hand sticks
+        stick, petal, core = {
+            'flowersticks': ((196, 140, 90), (255, 120, 190), (255, 220, 80)),
+            'flowersticks_neon': ((30, 26, 40), (90, 255, 140), (255, 110, 200)),
+            'flowersticks_fire': ((60, 26, 24), (255, 110, 30), (255, 230, 120)),
+        }[kind]
+        S.part(lambda d, f: line(d, f, 7, 25, 25, 7, 2), stick, False, False)
+        for (fx, fy) in ((6, 26), (26, 6)):
+            for k in range(5):
+                a_ = k / 5 * 6.283 + 0.3
+                S.part(lambda d, f, a_=a_, fx=fx, fy=fy: ell(d, fx + math.cos(a_) * 2.6, fy + math.sin(a_) * 2.6, 1.6, 1.6, f), petal)
+            S.paint(lambda d, f, fx=fx, fy=fy: ell(d, fx, fy, 1, 1, f), core)
+        for (x0, y0, x1, y1) in ((3, 14, 12, 23), (14, 3, 23, 12)):          # hand sticks
+            S.part(lambda d, f, x0=x0, y0=y0, x1=x1, y1=y1: line(d, f, x0, y0, x1, y1, 2), (40, 34, 50) if kind != 'flowersticks' else (120, 80, 56), False, False)
     S.outline(OUT)
     return S
 
 
-MELEE_SPRITES = {1: 'tendril', 2: 'stick', 3: 'dagger', 4: 'sword', 5: 'spear', 6: 'chainsaw', 7: 'hammer', 8: 'scythe', 9: 'claws', 10: 'whip', 11: 'axe'}
+MELEE_SPRITES = {1: 'tendril', 2: 'stick', 3: 'dagger', 4: 'sword', 5: 'spear', 6: 'chainsaw', 7: 'hammer', 8: 'scythe', 9: 'claws', 10: 'whip', 11: 'axe',
+                 12: 'flowersticks', 13: 'flowersticks_neon', 14: 'flowersticks_fire'}
 
 
 # --------------------------------------------------------------- bullets --

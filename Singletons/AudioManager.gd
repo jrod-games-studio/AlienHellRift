@@ -5,7 +5,7 @@ extends Node
 const NAMES = ["shoot", "shoot2", "shoot_heavy", "shoot_shotgun", "shoot_laser", "melee_swing", "hit", "hit_crit", "splat",
 	"enemy_die", "boss_die", "explosion", "moan1", "moan2", "moan3", "growl", "boss_roar", "spawn", "player_hurt", "player_die",
 	"click", "back", "coin", "buy", "denied", "powerup", "levelup", "wave_start", "wave_end", "portal_open", "portal_hum",
-	"heal", "shield", "victory", "defeat", "portal_player", "portal_enemy", "power_trance", "power_trance1", "power_trance2", "power_trance3", "power_trance4", "power_charm", "power_spin", "power_rap", "blast", "jrxd_hehe", "jrxd_welcome", "donjimbo_yeah", "donjimbo_woo"]
+	"heal", "shield", "victory", "defeat", "portal_player", "portal_enemy", "power_trance", "power_trance1", "power_trance2", "power_trance3", "power_trance4", "power_charm", "power_spin", "power_rap", "power_inhale", "blast", "jrxd_hehe", "jrxd_welcome", "donjimbo_yeah", "donjimbo_woo"]
 const POOL_SIZE = 20
 const MIN_GAP = 0.045   # seconds between two plays of the same sound
 

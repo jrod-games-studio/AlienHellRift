@@ -60,4 +60,7 @@ static func wave_line(wave: int) -> String:
 	return Loc.t(GENERIC_WAVE_LINES[wave % GENERIC_WAVE_LINES.size()])
 
 static func ending_for(hero_id: String) -> String:
-	return Loc.t(ENDINGS.get(hero_id, "")) + "\n\n" + Loc.t(ENDING_COMMON)
+	# heroes without an own ending (VMaschine is not part of the story) only get the common one
+	if not ENDINGS.has(hero_id):
+		return Loc.t(ENDING_COMMON)
+	return Loc.t(ENDINGS[hero_id]) + "\n\n" + Loc.t(ENDING_COMMON)

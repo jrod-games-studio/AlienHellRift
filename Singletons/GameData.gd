@@ -347,6 +347,31 @@ func roll_life_steal():
 # --------------------------------------------------------------------------
 const Dress = preload("res://Singletons/dress.gd")
 
+# --- heroes that have to be unlocked by watching a rewarded ad (saved on the device) ---
+const LOCKED_HEROES = ["5"]
+const UNLOCK_PATH = "user://unlocks.cfg"
+var _unlocked = null
+
+func hero_unlocked(id) -> bool:
+	id = str(id)
+	if not LOCKED_HEROES.has(id):
+		return true
+	if _unlocked == null:
+		_unlocked = {}
+		var cf = ConfigFile.new()
+		if cf.load(UNLOCK_PATH) == OK:
+			for k in cf.get_section_keys("heroes") if cf.has_section("heroes") else []:
+				_unlocked[k] = bool(cf.get_value("heroes", k, false))
+	return _unlocked.get(id, false)
+
+func unlock_hero(id):
+	hero_unlocked(id)
+	_unlocked[str(id)] = true
+	var cf = ConfigFile.new()
+	cf.load(UNLOCK_PATH)
+	cf.set_value("heroes", str(id), true)
+	cf.save(UNLOCK_PATH)
+
 func player_scale(id):
 	return preload("res://Scenes/Players/player_base.gd").HERO_SCALES.get(str(id), 2.0)
 

@@ -54,6 +54,18 @@ const POWERS := {
 			{"key": "blast", "label": "Blast radius", "mode": "add", "step": 25.0, "unit": "px", "icon": "engineering"},
 		],
 	},
+	"5": {
+		"name": "Soul Inhale",
+		"desc": "She breathes in the nearest alien souls. Their ghosts fly into her, the aliens die and their life heals her.",
+		"icon": "life_steal",
+		"base": {"range": 230.0, "interval": 11.0, "souls": 3.0, "heal": 2.0},
+		"ups": [
+			{"key": "range", "label": "Inhale range", "mode": "mul", "step": 1.12, "unit": "px", "icon": "range"},
+			{"key": "interval", "label": "Time between breaths", "mode": "mul", "step": 0.9, "unit": "s", "icon": "attack_speed"},
+			{"key": "souls", "label": "Souls per breath", "mode": "add", "step": 1.0, "unit": "", "icon": "luck"},
+			{"key": "heal", "label": "HP per soul", "mode": "add", "step": 1.0, "unit": "", "icon": "hp_regeneration"},
+		],
+	},
 }
 
 static func value(hero_id, key, picks) -> float:

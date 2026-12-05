@@ -18,18 +18,24 @@ Looks are conveyed by the sprites only; the texts hold personality and lore.
 | **jrxd** - Dark Frequency | psytrance producer, neuroscientist, alien fan | glass cannon: damage, crits, fast fire |
 | **donjimbo** - The Acrobat | drum and bass fan, bass guitarist | very fast, dodgy, melee bonus |
 | **voozaah** - Gunhead Brute | horror-rap listener, loves the dark vibe | huge HP + armor, ranged power, slow |
+| **VMaschine** - The Soul Inhaler | plays samples on her hardware synth, dancer | melee expert, fast, dodgy, weak with guns |
+
+VMaschine (hero id 5) is **locked** until the player watches a rewarded ad in the hero selection
+(`GameData.LOCKED_HEROES`, saved in `user://unlocks.cfg`). When no ad can be shown she stays locked
+(`Ads.show_rewarded(cb, false, on_fail)`); without the AdMob plugin (editor/desktop) she unlocks at once.
+She is not part of the story (no intro portrait, only the common ending).
 
 ## Content (all data-driven, edit the tables)
 
 * `Singletons/Content/heroes.gd` - hero stats and bios
-* `Singletons/Content/weapons.gd` - 14 guns (shotgun pellets, piercing, burning, explosive...) and 11 melee weapons
+* `Singletons/Content/weapons.gd` - 14 guns (shotgun pellets, piercing, burning, explosive...) and 14 melee weapons (12-14: flower sticks)
 * `Singletons/Content/items.gd` - 46 passive items in 4 tiers
 * `Singletons/Content/enemies.gd` - 13 enemy types (chasers, chargers, shooters, splitters, summoner) + 2 bosses (waves 10 and 20), wave spawn pools
 * `Singletons/Content/story.gd` - all text
 
 Other systems:
 
-* **Levels & super powers** - XP comes from coins. Every level gives +1 max HP and one pick on the screen after the wave, but the pick only upgrades the hero's **super power** (range, interval, duration, ... max 8 picks per stat). Powers (`Singletons/Content/powers.gd`, `Scenes/Players/hero_power.gd`): estrag0n *Handpan Trance* (aura freezes enemies), jrxd *Alien Sympathy* (aura charms enemies to fight for him), donjimbo *Breakdance Whirl* (spinning damage), voozaah *Horror Rap* (enemies in hearing range explode).
+* **Levels & super powers** - XP comes from coins. Every level gives +1 max HP and one pick on the screen after the wave, but the pick only upgrades the hero's **super power** (range, interval, duration, ... max 8 picks per stat). Powers (`Singletons/Content/powers.gd`, `Scenes/Players/hero_power.gd`): estrag0n *Handpan Trance* (aura freezes enemies), jrxd *Alien Sympathy* (aura charms enemies to fight for him), donjimbo *Breakdance Whirl* (spinning damage), voozaah *Horror Rap* (enemies in hearing range explode), VMaschine *Soul Inhale* (the nearest souls fly into her: the enemies die and heal her; bosses only lose HP).
 * **Weapon levels** - weapons have 4 levels (damage x1/1.5/2.25/3.4, faster, longer range; price rises per level). Buying a weapon you own levels it up instead of using a slot. With free slots the shop offers new weapons or upgrades; with all 6 slots full it only offers upgrades (`GameData.pick_weapon_offer`). Level shows as a coloured slot + badge.
 * **Power-ups** - enemies (always bosses) drop Rage (fire rate), Haste (speed), Shield (absorbs damage), Heal. Active boosts tint the hero, add a glowing aura and show on the HUD (`Scenes/Collectibles/powerup.gd`).
 * **Floors** - each wave recolours the floor/walls through `Scenes/Maps/palette.gdshader` (`Singletons/Content/palettes.gd`).

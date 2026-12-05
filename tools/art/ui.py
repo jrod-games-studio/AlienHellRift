@@ -37,18 +37,18 @@ def panel(w, h, fill_top, fill_bot, edge, hi, out_size, corner=3):
 
 
 def button(pressed, h=38, scale=4):
-    # 126x38 capsule art + 1px outline = 128x40 -> x4.  Diagonal sunset gradient, no glints.
+    # 126x38 hexagon art + 1px outline = 128x40 -> x4.  Diagonal sunset gradient, no glints.
     w = 126
     if pressed:
         c0, c1, edge = (200, 70, 80), (70, 40, 120), (255, 160, 70)
     else:
         c0, c1, edge = (255, 150, 60), (110, 52, 150), (255, 220, 110)
     H = h + 2
-    # rounded diamond: convex core polygon (very short vertical sides) grown by a round radius
-    rad = 13.0
+    # hexagon: flat top and bottom, pointed left / right ends, corners only slightly rounded
+    rad = 2.5
     yy, xx = np.mgrid[0:h, 0:w]
     px_c, py_c = xx + 0.5, yy + 0.5
-    run = h * 0.5 - rad * 0.55
+    run = (h * 0.5 - rad) * 0.62
     core = [(rad + run, rad), (w - rad - run, rad), (w - rad, h / 2 - 1), (w - rad, h / 2 + 1),
             (w - rad - run, h - rad), (rad + run, h - rad), (rad, h / 2 + 1), (rad, h / 2 - 1)]
     dist = np.full((h, w), 1e9)

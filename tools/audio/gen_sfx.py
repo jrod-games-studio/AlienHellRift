@@ -323,9 +323,30 @@ def blast():
     return crush((lp(noise(d), 7) + sine(sweep(110, 40, d), d)) * env(n, 0.001, curve=7), 7)
 
 
+def power_inhale():
+    """VMaschine's Soul Inhale: a long breath in that gets stronger, ghostly wails pulled along, a soft gulp"""
+    r = np.random.default_rng(11)
+    d = 1.0
+    n = int(SR * d)
+    t = np.arange(n) / SR
+    breath = r.uniform(-1, 1, n)
+    breath = hp(lp(breath, 3), 40)                       # airy band
+    breath *= np.minimum(1, (t / 0.85) ** 1.6) * (t < 0.88)
+    air = lp(r.uniform(-1, 1, n), 12) * np.minimum(1, (t / 0.8) ** 2) * 0.6 * (t < 0.88)
+    wail = 0
+    for k, (f0, f1) in enumerate(((880, 330), (1180, 420), (700, 260))):
+        f = sweep(f0, f1, d, 0.7) * (1 + 0.025 * np.sin(2 * np.pi * (5 + k) * t))
+        wail = wail + sine(f, d) * np.exp(-((t - 0.25 - k * 0.15) / 0.22) ** 2) * 0.22
+    gulp = np.zeros(n)
+    g = t_(0.12)
+    s0 = int(SR * 0.86)
+    gulp[s0:s0 + len(g)] = sine(sweep(180, 70, 0.12), 0.12) * np.exp(-g * 30)
+    return breath * 0.8 + air + wail + gulp * 0.9
+
+
 SOUNDS = {
     'jrxd_hehe': jrxd_hehe, 'jrxd_welcome': jrxd_welcome, 'donjimbo_yeah': donjimbo_yeah, 'donjimbo_woo': donjimbo_woo,
-    'portal_player': portal_player, 'portal_enemy': portal_enemy, 'power_trance': power_trance, 'power_trance1': lambda: trance(1), 'power_trance2': lambda: trance(2), 'power_trance3': lambda: trance(3), 'power_trance4': lambda: trance(4), 'power_charm': power_charm, 'power_spin': power_spin, 'power_rap': power_rap, 'blast': blast,
+    'portal_player': portal_player, 'portal_enemy': portal_enemy, 'power_trance': power_trance, 'power_trance1': lambda: trance(1), 'power_trance2': lambda: trance(2), 'power_trance3': lambda: trance(3), 'power_trance4': lambda: trance(4), 'power_charm': power_charm, 'power_spin': power_spin, 'power_rap': power_rap, 'power_inhale': power_inhale, 'blast': blast,
     'shoot': lambda: shoot(), 'shoot2': lambda: shoot(1200, 220, 0.12), 'shoot_heavy': shoot_heavy,
     'shoot_shotgun': shoot_shotgun, 'shoot_laser': shoot_laser, 'melee_swing': melee_swing,
     'hit': hit_flesh, 'hit_crit': hit_crit, 'splat': splat, 'enemy_die': enemy_die, 'boss_die': boss_die, 'explosion': explosion,

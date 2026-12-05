@@ -20,6 +20,8 @@ var _admob = null
 var _ready_for_ads = false
 var _earned = false
 var _on_reward = null     # Callable waiting for the current ad
+var _on_fail = Callable()
+var _grant_if_unavailable = true
 var _showing = false
 
 
@@ -50,19 +52,29 @@ func rewarded_ready() -> bool:
 
 
 # Shows a rewarded ad and calls on_reward only if the player watched it.
-# Without plugin, or when no ad can be served, on_reward is called right away
-# (player-friendly: a missing ad never costs the player the revive).
-func show_rewarded(on_reward: Callable):
-	if _admob == null or not _ready_for_ads or not _admob.isRewardedLoaded():
-		print("[Ads] no ad to show (plugin=%s, sdk ready=%s) - revive granted" % [_admob != null, _ready_for_ads])
+# grant_if_unavailable: when no ad can be served (no fill, ad blocker, offline) call on_reward
+#   anyway (true, used for revives) or call on_fail instead (false, used for unlocks).
+# Without the plugin (editor, desktop, tests) on_reward is always called right away.
+func show_rewarded(on_reward: Callable, grant_if_unavailable := true, on_fail := Callable()):
+	if _admob == null:
+		print("[Ads] no plugin - reward granted")
 		on_reward.call()
+		return
+	if not _ready_for_ads or not _admob.isRewardedLoaded():
+		print("[Ads] no ad to show (sdk ready=%s)" % _ready_for_ads)
 		_preload()
+		if grant_if_unavailable:
+			on_reward.call()
+		elif on_fail.is_valid():
+			on_fail.call()
 		return
 	if _showing:
 		return
 	_showing = true
 	_earned = false
 	_on_reward = on_reward
+	_on_fail = on_fail
+	_grant_if_unavailable = grant_if_unavailable
 	_admob.showRewarded()
 
 
@@ -105,7 +117,7 @@ func _on_earned(_type: String, _amount: int):
 func _on_failed_to_show(error: String):
 	print("[Ads] rewarded ad FAILED to show: ", error)
 	push_warning("Rewarded ad failed to show: " + error)
-	_finish(true)
+	_finish(_grant_if_unavailable)
 
 
 func _on_closed():
@@ -115,7 +127,11 @@ func _on_closed():
 func _finish(grant: bool):
 	_showing = false
 	var cb = _on_reward
+	var fail = _on_fail
 	_on_reward = null
+	_on_fail = Callable()
 	if grant and cb != null and cb.is_valid():
 		cb.call()
+	elif not grant and fail.is_valid():
+		fail.call()
 	_preload()

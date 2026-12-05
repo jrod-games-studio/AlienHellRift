@@ -29,7 +29,7 @@ var attack_timer = 0.0   # > 0 while the "attack" animation should play
 var facing_left = false
 const HERO_SCALE = 2.0
 # per hero: donjimbo is the tallest, voozaah the biggest (bulkiest) but not taller than donjimbo
-const HERO_SCALES = {"1": 2.0, "2": 2.0, "3": 2.6, "4": 2.45}
+const HERO_SCALES = {"1": 2.0, "2": 2.0, "3": 2.6, "4": 2.45, "5": 2.0}
 
 var cnt = 0
 var hp_old = hp

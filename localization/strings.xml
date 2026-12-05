@@ -116,6 +116,8 @@
     <string name="t_1a8201a87723">"Bullet speed"</string>
     <!-- stat label -->
     <string name="t_ad20f7b099e5">"Burn /s"</string>
+    <!-- weapon 14 -->
+    <string name="t_150ec5f1af62">"Burning blossoms. Fast, wide and they push enemies away."</string>
     <!-- game_scene.gd -->
     <string name="t_478dabd965ef">"CLEAR THE WAVE!"</string>
     <!-- dress -->
@@ -160,6 +162,8 @@
     <string name="t_42f6c7772b9d">"Demon Heart"</string>
     <!-- dress -->
     <string name="t_377d6c373bf5">"Devil horns"</string>
+    <!-- weapon 12 -->
+    <string name="t_935cdcc19769">"Devil sticks with flower tassels. Every spin hits two enemies."</string>
     <!-- dress -->
     <string name="t_616d8ea05553">"Disguise"</string>
     <!-- PlayerStats.gd -->
@@ -226,6 +230,10 @@
     <string name="t_5d828e1229f9">"Final score %1$s   rank #%2$s"</string>
     <!-- PlayerStats.gd -->
     <string name="t_672205893363">"Fire rate"</string>
+    <!-- hero 5 -->
+    <string name="t_68a8355b2179">"Flower Power: melee expert, quick and hard to hit, weak with guns."</string>
+    <!-- weapon 12 -->
+    <string name="t_96c4419c8dc3">"Flower Sticks"</string>
     <!-- dress -->
     <string name="t_b545ef6fc9e3">"Flower pot"</string>
     <!-- item 22 -->
@@ -240,6 +248,8 @@
     <string name="t_04d278714ae5">"Game design &amp; story"</string>
     <!-- weapon 6 -->
     <string name="t_98f4ee3bafe6">"Ghost Sniper"</string>
+    <!-- weapon 13 -->
+    <string name="t_d5cabb542009">"Glowing sticks that hit three enemies at once."</string>
     <!-- ItemSelection.gd -->
     <string name="t_b7a53c332bbc">"Go (Wave %1$s)"</string>
     <!-- credits -->
@@ -268,6 +278,8 @@
     <string name="t_dab187474549">"HORROR RAP"</string>
     <!-- stat label -->
     <string name="t_da2da8cae48a">"HP max"</string>
+    <!-- power 5 -->
+    <string name="t_0fc4dfe0639c">"HP per soul"</string>
     <!-- stat label -->
     <string name="t_6ad3c0e0a4d6">"HP regeneration"</string>
     <!-- DressRoom.gd -->
@@ -304,6 +316,8 @@
     <string name="t_8859a1501ff4">"Hell Minigun"</string>
     <!-- item 12 -->
     <string name="t_d1cc42e61244">"Hell Torch"</string>
+    <!-- weapon 14 -->
+    <string name="t_c767a5af1f6e">"Hellbloom Sticks"</string>
     <!-- weapon 2 -->
     <string name="t_9b367d4a0b44">"Hellfire Pistol"</string>
     <!-- enemy 9 -->
@@ -328,6 +342,8 @@
     <string name="t_a71cb4c8d86e">"Imp Grunt"</string>
     <!-- item 25 -->
     <string name="t_513c836ceb41">"Imp Wings"</string>
+    <!-- power 5 -->
+    <string name="t_e414066d0c2e">"Inhale range"</string>
     <!-- item 24 -->
     <string name="t_5a6f2fa40e60">"Iron Fist"</string>
     <!-- item 3 -->
@@ -350,6 +366,8 @@
     <string name="t_237bc3112afc">"LEVEL UP!  Lvl.%1$s   (1 pick left)"</string>
     <!-- game_scene.gd -->
     <string name="t_d359098a2ea0">"LEVEL UP!  upgrade your super power after the wave"</string>
+    <!-- player_selector.gd -->
+    <string name="t_aeff3f3f2731">"LOCKED"</string>
     <!-- weapon 15 -->
     <string name="t_fd2be88fde93">"Lays spike traps that stab enemies walking over them."</string>
     <!-- stat label -->
@@ -362,6 +380,8 @@
     <string name="t_0264485dbfef">"Lightning Core"</string>
     <!-- menu_popups.gd -->
     <string name="t_80ea477f70aa">"Local top 10 on this device"</string>
+    <!-- PlayerSelection.gd -->
+    <string name="t_4158ad538498">"Locked - watch an ad to unlock %1$s for good."</string>
     <!-- dress -->
     <string name="t_39bd5779cca4">"Logo alien"</string>
     <!-- power 2 -->
@@ -402,6 +422,8 @@
     <string name="t_49ee3087348e">"Name"</string>
     <!-- item 18 -->
     <string name="t_b937869abec6">"Necro Grimoire"</string>
+    <!-- weapon 13 -->
+    <string name="t_141282a173fd">"Neon Flower Sticks"</string>
     <!-- dress -->
     <string name="t_f14b13f766d8">"Nerd glasses"</string>
     <!-- hero 1 -->
@@ -410,6 +432,8 @@
     <string name="t_10ac3d04253e">"Next"</string>
     <!-- PlayerStats.gd -->
     <string name="t_74f709f10db6">"Next wave bonus"</string>
+    <!-- PlayerSelection.gd -->
+    <string name="t_1c08e04673cb">"No ad available right now. Please try again in a moment."</string>
     <!-- menu_popups.gd -->
     <string name="t_73b18bf3bb56">"No scores yet.\nSurvive the Rift to set the first one!"</string>
     <!-- menu_popups.gd -->
@@ -508,6 +532,8 @@
     <string name="t_fa210a334103">"SHIELD"</string>
     <!-- power-up -->
     <string name="t_5d77ef391b65">"SHIELD!"</string>
+    <!-- hero_power.gd -->
+    <string name="t_54dd21b45e9c">"SOUL INHALE"</string>
     <!-- power-up -->
     <string name="t_c373ef27d6ce">"SPEED UP!"</string>
     <!-- hero_power.gd -->
@@ -524,6 +550,8 @@
     <string name="t_0c7d6cf19426">"Secondary"</string>
     <!-- dress -->
     <string name="t_fe94a912c188">"Shades"</string>
+    <!-- power 5 -->
+    <string name="t_589fc18f7e44">"She breathes in the nearest alien souls. Their ghosts fly into her, the aliens die and their life heals her."</string>
     <!-- hero 3 -->
     <string name="t_25b2724ccbc3">"Showboat: very fast, hard to hit, strong in melee."</string>
     <!-- StoryScene.gd -->
@@ -542,6 +570,8 @@
     <string name="t_7cbff58199b4">"Soul Cannon"</string>
     <!-- item 20 -->
     <string name="t_2235a34ba798">"Soul Coin"</string>
+    <!-- power 5 -->
+    <string name="t_1d130d1e518d">"Soul Inhale"</string>
     <!-- item 3 -->
     <string name="t_2333f707d706">"Soul Leech"</string>
     <!-- item 40 -->
@@ -550,6 +580,8 @@
     <string name="t_cf3ceed06c11">"Souls cling to it."</string>
     <!-- story wave 2 -->
     <string name="t_0124240031bd">"Souls drift like ash. The shards you collect still hum with other people's pain."</string>
+    <!-- power 5 -->
+    <string name="t_cf5bbf430e97">"Souls per breath"</string>
     <!-- MainMenu.gd -->
     <string name="t_adca18708881">"Sound: OFF"</string>
     <!-- MainMenu.gd -->
@@ -612,6 +644,8 @@
     <string name="t_fad88f8a6f87">"The Rift pulses. Another wave of hell-spawn answers."</string>
     <!-- story zone -->
     <string name="t_e202650fcc6a">"The Screaming Veins"</string>
+    <!-- hero 5 -->
+    <string name="t_4c6d4ddf8082">"The Soul Inhaler"</string>
     <!-- enemy 13 -->
     <string name="t_c400499199fb">"The Tech Billionaire"</string>
     <!-- story ending -->
@@ -630,6 +664,8 @@
     <string name="t_513141540e3f">"Third Eye"</string>
     <!-- stat label -->
     <string name="t_9483f17a69bd">"Tier"</string>
+    <!-- power 5 -->
+    <string name="t_7773dbb8642e">"Time between breaths"</string>
     <!-- power 2 -->
     <string name="t_540a1448b57a">"Time between signals"</string>
     <!-- power 1 -->
@@ -648,6 +684,8 @@
     <string name="t_dfeb73ce7d1d">"Trance duration"</string>
     <!-- ShopItem.gd -->
     <string name="t_fc88d29ec9f3">"UPGRADE Lv.%1$s &gt; %2$s"</string>
+    <!-- PlayerSelection.gd -->
+    <string name="t_4ca381a3f8af">"Unlock (watch ad)"</string>
     <!-- item 9 -->
     <string name="t_412a9b651540">"Vampire Fang"</string>
     <!-- item 31 -->
@@ -680,6 +718,8 @@
     <string name="t_b487a496e570">"Warden's Plate"</string>
     <!-- item 4 -->
     <string name="t_36d25b63dea2">"Warm, and slightly humming."</string>
+    <!-- hero 5 -->
+    <string name="t_a3051f4e2589">"Was playing samples from her hardware synth into JRXD's set when the Rift pulled her in too. Dances through hell like it is a dancefloor."</string>
     <!-- menu_popups.gd -->
     <string name="t_d911b34823c7">"Wave"</string>
     <!-- GameWon.gd -->
