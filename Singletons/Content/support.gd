@@ -19,8 +19,8 @@ const CREDITS = [
 	["Game design & story", "commanderjrod51"],
 	["Programming", "Godot 4.7 / GDScript"],
 	["Art & sound", "procedural pixel art + generated SFX"],
-	["Heroes", "estrag0n, jrxd, donjimbo, voozaah"],
-	["Music", "coming soon"],
+	["Heroes", "estrag0n, jrxd, donjimbo, voozaah, VMaschine"],
+	["Music", "CXMD JRXD", "https://soundcloud.com/cxmd_jrxd"],     # optional 3rd value: link
 	["Engine", "Godot Engine (MIT license)"],
 ]
 

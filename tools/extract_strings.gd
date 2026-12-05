@@ -92,7 +92,10 @@ func _collect_content(gd):
 	_add(sup.ABOUT_TEXT, "about")
 	for c in sup.CREDITS:
 		_add(c[0], "credits")
-		_add(c[1], "credits")
+		if c.size() > 2:
+			keep[c[1]] = true          # linked names (artists) are never translated
+		else:
+			_add(c[1], "credits")
 	keep[sup.DEVELOPER] = true
 	var kinds = load("res://Scenes/Collectibles/powerup.gd").KINDS
 	for k in kinds:

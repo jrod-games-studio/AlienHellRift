@@ -18,7 +18,27 @@ static func show_about(parent):
 		var k = UIKit.label(Loc.t(c[0]), 24, Color(1.0, 0.7, 0.45), HORIZONTAL_ALIGNMENT_RIGHT)
 		k.custom_minimum_size.x = 300
 		credits.add_child(k)
-		var v = UIKit.label(Loc.t(c[1]), 24)
+		var v
+		if c.size() > 2:
+			# entry with a link (e.g. the music artist): tap opens it in the browser
+			v = LinkButton.new()
+			v.text = c[1]
+			v.uri = c[2]
+			v.underline = LinkButton.UNDERLINE_MODE_ALWAYS
+			v.add_theme_font_size_override("font_size", 24)
+			v.add_theme_color_override("font_color", Color(0.55, 0.85, 1.0))
+			v.add_theme_color_override("font_hover_color", Color(0.8, 0.95, 1.0))
+			v.add_theme_color_override("font_pressed_color", Color(1.0, 0.9, 0.5))
+			v.add_theme_color_override("font_outline_color", Color(0.15, 0.0, 0.04))
+			v.add_theme_constant_override("outline_size", 4)
+			v.tooltip_text = c[2]
+		else:
+			v = UIKit.label(Loc.t(c[1]), 24)
+		if c.size() > 2:
+			var holder = CenterContainer.new()      # centred like the other names
+			holder.custom_minimum_size.x = 420
+			holder.add_child(v)
+			v = holder
 		v.custom_minimum_size.x = 420
 		credits.add_child(v)
 	box.add_child(credits)

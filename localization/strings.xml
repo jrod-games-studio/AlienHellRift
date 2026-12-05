@@ -737,9 +737,7 @@
     <!-- GameLost.tscn -->
     <string name="t_76f75475a676">"You Died!"</string>
     <!-- credits -->
-    <string name="t_24900caac70d">"coming soon"</string>
-    <!-- credits -->
-    <string name="t_633b6017dc10">"estrag0n, jrxd, donjimbo, voozaah"</string>
+    <string name="t_1fe27108aec1">"estrag0n, jrxd, donjimbo, voozaah, VMaschine"</string>
     <!-- DressRoom.gd -->
     <string name="t_334c4a4c42fd">"none"</string>
     <!-- DressRoom.gd -->
