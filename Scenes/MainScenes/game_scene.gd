@@ -47,6 +47,7 @@ var clear_empty_t = 0.0
 # Called when the node enters the scene tree for the first time.
 func _ready():
 	GameData.game_scene = self
+	AudioManager.play_music("game")     # Assets/Music/game.ogg, or music.ogg when there is no own game track
 	Fx.setup_for_scene(self)
 	#init_player()
 	init_map()

@@ -115,5 +115,6 @@ func _fill_player_list():
 		var sel = load("res://Scenes/Players/player_selector.tscn").instantiate()
 		sel.init(id)
 		sel.custom_minimum_size = Vector2(160, 170)
+		UIKit.pass_touch(sel)
 		player_list.add_child(sel)
 		UIKit.add_highlight(sel)

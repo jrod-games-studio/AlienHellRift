@@ -6,6 +6,7 @@ var button_next = null
 var text_stats = null
 var info_frame = null
 var weapon_list = null
+const SLOT_W = 124
 
 func _ready():
 	UIKit.add_bg(self)
@@ -18,6 +19,12 @@ func _ready():
 	button_next.visible = false
 	ui["bottom"].add_child(button_next)
 	_fill_weapon_list()
+	# all starter weapons side by side: slimmer slots and a frame as wide as the screen allows,
+	# so nothing has to be scrolled (and if it ever does, a finger drag on the slots scrolls)
+	var n = weapon_list.get_child_count()
+	weapon_list.add_theme_constant_override("separation", 10)
+	weapon_list.custom_minimum_size.x = 0
+	weapon_list.get_parent().custom_minimum_size.x = min(n * SLOT_W + (n - 1) * 10 + 20, 1100)
 
 func _process(_delta):
 	for ch in weapon_list.get_children():
@@ -69,6 +76,9 @@ func _fill_weapon_list():
 func _add_selector(id, kind):
 	var sel = load("res://Scenes/Weapons/weapon_selector.tscn").instantiate()
 	sel.init(id, kind)
-	sel.custom_minimum_size = Vector2(160, 170)
+	sel.ignore_texture_size = true
+	sel.custom_minimum_size = Vector2(SLOT_W, SLOT_W)    # square like the slot frame, so the highlight fits
+	sel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	UIKit.pass_touch(sel)
 	weapon_list.add_child(sel)
 	UIKit.add_highlight(sel)

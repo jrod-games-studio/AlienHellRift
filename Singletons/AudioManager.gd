@@ -98,23 +98,37 @@ func set_music_enabled(v):
 	save_settings()
 
 # ------------------------------------------------------------------ music --
-# AudioManager.play_music("menu") plays res://Assets/Music/menu.ogg (or .mp3/.wav) in a loop, if the file exists.
+# AudioManager.play_music("menu") plays res://Assets/Music/menu.ogg (or .mp3/.wav) in a loop.
+# A track without its own file falls back to res://Assets/Music/music.ogg, so one file is enough
+# for the whole game. Switching to a track that resolves to the same file keeps it playing.
+const DEFAULT_TRACK = "music"
+var music_path = ""
+
+func _music_file(track):
+	for name in [track, DEFAULT_TRACK]:
+		for ext in [".ogg", ".mp3", ".wav"]:
+			var path = MUSIC_DIR + name + ext
+			if ResourceLoader.exists(path):
+				return path
+	return ""
+
 func play_music(track, force = false):
-	if track == music_current and music_player.playing and not force:
-		return
 	music_current = track
 	if not music_enabled:
 		return
-	for ext in [".ogg", ".mp3", ".wav"]:
-		var path = MUSIC_DIR + track + ext
-		if ResourceLoader.exists(path):
-			var st = load(path)
-			if st is AudioStreamOggVorbis or st is AudioStreamMP3:
-				st.loop = true
-			music_player.stream = st
-			music_player.play()
-			return
-	music_player.stop()
+	var path = _music_file(track)
+	if path == "":
+		music_player.stop()
+		music_path = ""
+		return
+	if path == music_path and music_player.playing and not force:
+		return
+	var st = load(path)
+	if st is AudioStreamOggVorbis or st is AudioStreamMP3:
+		st.loop = true
+	music_player.stream = st
+	music_player.play()
+	music_path = path
 
 # the labels baked into the button scenes sit a bit too high: stretch them over the button and centre them
 func _center_button_label(btn):

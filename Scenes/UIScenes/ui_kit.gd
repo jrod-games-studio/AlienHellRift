@@ -112,6 +112,13 @@ static func add_bg(root):
 	root.move_child(tr, (cr.get_index() + 1) if cr != null else 0)
 
 # gold highlight frame on a selectable slot (hidden until select_slot() picks it)
+# lets a finger drag that starts on a slot scroll the ScrollContainer around it (taps still press it)
+static func pass_touch(ctrl):
+	ctrl.mouse_filter = Control.MOUSE_FILTER_PASS
+	for c in ctrl.get_children():
+		if c is Control:
+			pass_touch(c)
+
 static func add_highlight(btn):
 	var hl = Panel.new()
 	hl.name = "Hl"
