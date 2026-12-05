@@ -25,11 +25,14 @@ var _showing = false
 
 func _ready():
 	if not Engine.has_singleton(PLUGIN):
+		print("[Ads] GodotAdMob plugin not found - revives are free")
 		return
+	print("[Ads] GodotAdMob plugin found")
 	_admob = Engine.get_singleton(PLUGIN)
 	# Plugin signals already arrive on Godot's thread; deferred keeps us safe
 	# from changing scenes in the middle of a callback.
 	_admob.initialized.connect(_on_initialized, CONNECT_DEFERRED)
+	_admob.rewarded_loaded.connect(func(): print("[Ads] rewarded ad loaded"), CONNECT_DEFERRED)
 	_admob.rewarded_failed_to_load.connect(_on_failed_to_load, CONNECT_DEFERRED)
 	_admob.rewarded_failed_to_show.connect(_on_failed_to_show, CONNECT_DEFERRED)
 	_admob.rewarded_earned.connect(_on_earned, CONNECT_DEFERRED)
@@ -51,6 +54,7 @@ func rewarded_ready() -> bool:
 # (player-friendly: a missing ad never costs the player the revive).
 func show_rewarded(on_reward: Callable):
 	if _admob == null or not _ready_for_ads or not _admob.isRewardedLoaded():
+		print("[Ads] no ad to show (plugin=%s, sdk ready=%s) - revive granted" % [_admob != null, _ready_for_ads])
 		on_reward.call()
 		_preload()
 		return
@@ -83,6 +87,7 @@ func _preload():
 
 
 func _on_initialized(can_request_ads: bool):
+	print("[Ads] initialized, can request ads: ", can_request_ads)
 	_ready_for_ads = can_request_ads
 	_preload()
 
