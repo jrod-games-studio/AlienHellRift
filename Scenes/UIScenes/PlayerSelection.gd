@@ -103,7 +103,7 @@ func _set_text_stats():
 	if power != null:
 		txt += "\n[color=#7fd8ff]" + Loc.t("Super power: %1$s", [Loc.t(power["name"])]) + "[/color] - [color=#cfe8f5]" + Loc.t(power["desc"]) + "[/color]"
 	if not GameData.hero_unlocked(player_id):
-		txt += "\n[color=#ffb04a]" + Loc.t("Locked - watch an ad to unlock %1$s for good.", [hero["name"]]) + "[/color]"
+		txt += "\n[color=#ffb04a]" + Loc.t("Locked - watch an ad to play %1$s in this run.", [hero["name"]]) + "[/color]"
 	if unlock_status != "":
 		txt += "\n[color=#ff7a6a]" + unlock_status + "[/color]"
 	text_stats.text = txt + "[/center]"

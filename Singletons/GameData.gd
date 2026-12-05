@@ -348,30 +348,24 @@ func roll_life_steal():
 # --------------------------------------------------------------------------
 const Dress = preload("res://Singletons/dress.gd")
 
-# --- heroes that have to be unlocked by watching a rewarded ad (saved on the device) ---
+# --- heroes that have to be unlocked by watching a rewarded ad ---
+# The unlock only lasts for one run: it is kept in memory and cleared whenever the main menu
+# opens (after dying, after winning, on every app start), so the ad has to be watched again.
 const LOCKED_HEROES = ["5"]
-const UNLOCK_PATH = "user://unlocks.cfg"
-var _unlocked = null
+const OLD_UNLOCK_PATH = "user://unlocks.cfg"     # older versions saved unlocks for good
+var _unlocked = {}
 
 func hero_unlocked(id) -> bool:
 	id = str(id)
-	if not LOCKED_HEROES.has(id):
-		return true
-	if _unlocked == null:
-		_unlocked = {}
-		var cf = ConfigFile.new()
-		if cf.load(UNLOCK_PATH) == OK:
-			for k in cf.get_section_keys("heroes") if cf.has_section("heroes") else []:
-				_unlocked[k] = bool(cf.get_value("heroes", k, false))
-	return _unlocked.get(id, false)
+	return not LOCKED_HEROES.has(id) or _unlocked.get(id, false)
 
 func unlock_hero(id):
-	hero_unlocked(id)
 	_unlocked[str(id)] = true
-	var cf = ConfigFile.new()
-	cf.load(UNLOCK_PATH)
-	cf.set_value("heroes", str(id), true)
-	cf.save(UNLOCK_PATH)
+
+func reset_unlocks():
+	_unlocked.clear()
+	if FileAccess.file_exists(OLD_UNLOCK_PATH):
+		DirAccess.remove_absolute(OLD_UNLOCK_PATH)
 
 func player_scale(id):
 	return preload("res://Scenes/Players/player_base.gd").HERO_SCALES.get(str(id), 2.0)

@@ -385,7 +385,7 @@
     <!-- menu_popups.gd -->
     <string name="t_80ea477f70aa">"Local top 10 on this device"</string>
     <!-- PlayerSelection.gd -->
-    <string name="t_4158ad538498">"Locked - watch an ad to unlock %1$s for good."</string>
+    <string name="t_5e2ed9efeb53">"Locked - watch an ad to play %1$s in this run."</string>
     <!-- dress -->
     <string name="t_39bd5779cca4">"Logo alien"</string>
     <!-- power 2 -->

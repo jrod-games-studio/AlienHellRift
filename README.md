@@ -21,7 +21,7 @@ Looks are conveyed by the sprites only; the texts hold personality and lore.
 | **VMaschine** - The Soul Inhaler | plays samples on her hardware synth, dancer | melee expert, fast, dodgy, weak with guns |
 
 VMaschine (hero id 5) is **locked** until the player watches a rewarded ad in the hero selection
-(`GameData.LOCKED_HEROES`, saved in `user://unlocks.cfg`). When no ad can be shown she stays locked
+(`GameData.LOCKED_HEROES`, only for one run: the main menu locks her again, so after dying, winning or restarting the app the ad has to be watched again). When no ad can be shown she stays locked
 (`Ads.show_rewarded(cb, false, on_fail)`); without the AdMob plugin (editor/desktop) she unlocks at once.
 She is not part of the story (no intro portrait, only the common ending).
 

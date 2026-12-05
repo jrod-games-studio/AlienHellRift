@@ -5,6 +5,8 @@ func _ready():
 	# deactivate pause, because pause is set to true in game_scene after game is won or lost
 	preload("res://Scenes/UIScenes/ui_kit.gd").add_bg(self)
 	get_tree().paused = false
+	# a new run starts from here: ad-unlocked heroes (VMaschine) are locked again
+	GameData.reset_unlocks()
 	GameData.reset_game_values()
 	_add_title()
 	_add_bottom_bar()
