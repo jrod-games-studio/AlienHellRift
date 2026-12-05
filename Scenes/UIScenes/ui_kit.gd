@@ -29,6 +29,9 @@ static func _cap_box(tex):
 	sb.texture_margin_bottom = 34
 	sb.content_margin_left = 22
 	sb.content_margin_right = 22
+	# own small padding, otherwise the 34 px texture margins would force every button to >= 96 px height
+	sb.content_margin_top = 4
+	sb.content_margin_bottom = 4
 	return sb
 
 static func button(text, size = Vector2(260, 72), font_size = 30):

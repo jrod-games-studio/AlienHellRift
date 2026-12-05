@@ -10,7 +10,7 @@ const POWERS := {
 		"name": "Handpan Trance",
 		"desc": "Estrag0n plays his handpan and opens his mind. Every enemy in the aura is entranced: frozen in place, listening to his telepathy.",
 		"icon": "luck",
-		"base": {"range": 260.0, "interval": 9.0, "duration": 2.5, "vuln": 0.10},
+		"base": {"range": 340.0, "interval": 9.0, "duration": 3.5, "vuln": 0.10},
 		"ups": [
 			{"key": "range", "label": "Aura range", "mode": "mul", "step": 1.15, "unit": "px", "icon": "range"},
 			{"key": "interval", "label": "Time between songs", "mode": "mul", "step": 0.9, "unit": "s", "icon": "attack_speed"},
