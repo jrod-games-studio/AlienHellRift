@@ -70,7 +70,7 @@ func _init_UI():
 	_fill_shop()
 	_fill_inventory()
 	_update_UI()
-	button_play.get_node("Label").text = "Go (Wave " + str(GameData.wave) + ")"
+	button_play.get_node("Label").text = Loc.t("Go (Wave %1$s)", [GameData.wave])
 	
 
 func _update_UI():
@@ -158,7 +158,7 @@ func _add_item_to_inventory(id, type, level = 1):
 	new_item.custom_minimum_size = Vector2(92, 92)
 	new_item.scale = Vector2.ONE
 	new_item.set_item(id, type, level)
-	new_item.tooltip_text = new_item.data["name"] + ("  Lv." + str(level) if type != "item" else "")
+	new_item.tooltip_text = Loc.t(new_item.data["name"]) + ("  " + Loc.t("Lv.%1$s", [level]) if type != "item" else "")
 	inv_list.add_child(new_item)
 	
 func _reset_inventory():

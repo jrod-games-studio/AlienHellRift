@@ -17,7 +17,7 @@ const CONTACT = ""
 
 const CREDITS = [
 	["Game design & story", "commanderjrod51"],
-	["Programming", "Godot 4.6 / GDScript"],
+	["Programming", "Godot 4.7 / GDScript"],
 	["Art & sound", "procedural pixel art + generated SFX"],
 	["Heroes", "estrag0n, jrxd, donjimbo, voozaah"],
 	["Music", "coming soon"],

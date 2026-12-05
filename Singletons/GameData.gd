@@ -137,7 +137,7 @@ const WEAPON_DISPLAY_KEYS = ["damage", "range", "attack_speed", "pellets", "spre
 	"%attack_speed_damage", "%level_damage"]
 
 func label(key):
-	return dictionary.get(key, str(key).capitalize())
+	return Loc.t(dictionary.get(key, str(key).capitalize()))
 
 # short labels for weapon cards (weapon damage is flat, the player stat "damage" is a %)
 const WEAPON_LABELS = {
@@ -148,7 +148,7 @@ const WEAPON_LABELS = {
 }
 
 func weapon_label(key):
-	return WEAPON_LABELS.get(key, label(key))
+	return Loc.t(WEAPON_LABELS[key]) if WEAPON_LABELS.has(key) else label(key)
 
 # 100.0 -> "100", 0.55 -> "0.55"
 func fmt(v):

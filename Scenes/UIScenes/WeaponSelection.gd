@@ -9,11 +9,11 @@ var weapon_list = null
 
 func _ready():
 	UIKit.add_bg(self)
-	var ui = UIKit.selector_screen(self, "Choose your first weapon", 170)
+	var ui = UIKit.selector_screen(self, Loc.t("Choose your first weapon"), 170)
 	weapon_list = ui["row"]
 	text_stats = ui["info"]
 	info_frame = ui["info_frame"]
-	button_next = UIKit.button("Start", Vector2(300, 84), 34)
+	button_next = UIKit.button(Loc.t("Start"), Vector2(300, 84), 34)
 	button_next.pressed.connect(_on_button_next_pressed)
 	button_next.visible = false
 	ui["bottom"].add_child(button_next)
@@ -48,9 +48,9 @@ func _set_text_stats(w):
 	for p in GameData.WEAPON_DISPLAY_KEYS:
 		if weapon_data.has(p) and weapon_data[p] != 0 and not (p == "pellets" and weapon_data[p] == 1):
 			parts.append("[color=#ffd66b]" + GameData.weapon_label(p) + "[/color] " + GameData.fmt(weapon_data[p]))
-	var txt = "[center][font_size=44][color=#ff7a50]" + weapon_data["name"] + "[/color][/font_size]\n"
+	var txt = "[center][font_size=44][color=#ff7a50]" + Loc.t(weapon_data["name"]) + "[/color][/font_size]\n"
 	if weapon_data.has("desc"):
-		txt += "[color=#f5e0cc]" + str(weapon_data["desc"]) + "[/color]\n"
+		txt += "[color=#f5e0cc]" + Loc.t(str(weapon_data["desc"])) + "[/color]\n"
 	txt += "\n"
 	for i in range(parts.size()):
 		txt += parts[i] + ("\n" if i % 3 == 2 and i < parts.size() - 1 else "     ")

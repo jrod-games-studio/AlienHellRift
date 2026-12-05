@@ -228,7 +228,7 @@ func _enrage():
 	AudioManager.play("boss_roar")
 	Fx.shake(9.0, 0.6)
 	Fx.explosion(global_position, 120.0)
-	game_scene._show_banner_text(str(data.get("title", "")) + (" ENRAGES!" if rage_stage == 1 else " GOES BERSERK!"), Color(1.0, 0.3, 0.2), 2.0)
+	game_scene._show_banner_text(Loc.t("%1$s ENRAGES!", [Loc.t(str(data.get("title", "")))]) if rage_stage == 1 else Loc.t("%1$s GOES BERSERK!", [Loc.t(str(data.get("title", "")))]), Color(1.0, 0.3, 0.2), 2.0)
 
 # ---- status effects (hero powers) ----
 func _update_tint():

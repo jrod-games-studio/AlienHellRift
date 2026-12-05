@@ -10,6 +10,7 @@ var frames := 0
 var last_scene := ""
 var last_wave := 0
 var boss_frames := 0
+var clear_frames := 0
 
 func _ready():
 	var args = OS.get_cmdline_user_args()
@@ -59,6 +60,15 @@ func _process(_delta):
 					p.give_buff(["rage", "haste", "shield"][(frames / 600) % 3])
 				if frames % 600 == 0:
 					print("[run] w", GameData.wave, " boss=", scene.boss, " valid=", is_instance_valid(scene.boss), " portal=", scene.portal, " enemies=", get_tree().get_nodes_in_group("enemies").size(), " time=", GameData.tmp_time_left)
+				# timer over: the wave only ends when every enemy is dead, so the test kills the rest
+				if scene.clearing:
+					clear_frames += 1
+					if clear_frames % 120 == 60:
+						for e in scene.enemy_array:
+							if is_instance_valid(e) and not e.dead:
+								e.on_die()
+				else:
+					clear_frames = 0
 				if scene.portal != null:
 					p.move((scene.portal.global_position - p.global_position).normalized(), 1.0)
 				elif scene.boss_active and is_instance_valid(scene.boss) and scene.boss.flag_indicator_over and GameData.wave >= GameData.LAST_WAVE:

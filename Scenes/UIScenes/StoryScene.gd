@@ -48,7 +48,7 @@ func _ready():
 	add_child(label)
 
 	hint = Label.new()
-	hint.text = "tap to continue"
+	hint.text = Loc.t("tap to continue")
 	hint.add_theme_font_override("font", font)
 	hint.add_theme_font_size_override("font_size", 24)
 	hint.add_theme_color_override("font_color", Color(0.6, 0.45, 0.4))
@@ -62,7 +62,7 @@ func _ready():
 		var won = GameData.story_mode == "ending"
 		GameData.submit_score(won)
 		var sl = Label.new()
-		sl.text = "Final score " + str(GameData.score) + "   rank #" + str(Leaderboard.rank_of(GameData.score))
+		sl.text = Loc.t("Final score %1$s   rank #%2$s", [GameData.score, Leaderboard.rank_of(GameData.score)])
 		sl.add_theme_font_override("font", font)
 		sl.add_theme_font_size_override("font_size", 34)
 		sl.add_theme_color_override("font_color", Color(1.0, 0.9, 0.5))
@@ -79,14 +79,14 @@ func _ready():
 			next_scene = "res://Scenes/UIScenes/MainMenu.tscn"
 			_add_portraits([GameData.player_id], 6)
 		"defeat":
-			pages = [GameData.StoryData.DEFEAT]
+			pages = [Loc.t(GameData.StoryData.DEFEAT)]
 			next_scene = "res://Scenes/UIScenes/MainMenu.tscn"
 		_:
-			pages = GameData.StoryData.INTRO
+			pages = GameData.StoryData.INTRO.map(func(p): return Loc.t(p))
 			next_scene = "res://Scenes/UIScenes/PlayerSelection.tscn"
-			_add_portraits(["1", "2", "3", "4"], 3)
+			_add_portraits(["4", "3", "1", "2"], 3)   # same order as the hero selection
 			var skip = Button.new()
-			skip.text = "Skip"
+			skip.text = Loc.t("Skip")
 			skip.add_theme_font_override("font", font)
 			skip.add_theme_font_size_override("font_size", 28)
 			skip.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)

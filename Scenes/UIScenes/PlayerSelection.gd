@@ -11,15 +11,15 @@ var player_list = null
 
 func _ready():
 	UIKit.add_bg(self)
-	var ui = UIKit.selector_screen(self, "Choose your hero", 170)
+	var ui = UIKit.selector_screen(self, Loc.t("Choose your hero"), 170)
 	player_list = ui["row"]
 	text_stats = ui["info"]
 	info_frame = ui["info_frame"]
-	button_dress = UIKit.button("Dress room", Vector2(300, 84), 30)
+	button_dress = UIKit.button(Loc.t("Dress room"), Vector2(300, 84), 30)
 	button_dress.pressed.connect(_on_dress_pressed)
 	button_dress.visible = false
 	ui["bottom"].add_child(button_dress)
-	button_next = UIKit.button("Next", Vector2(300, 84), 34)
+	button_next = UIKit.button(Loc.t("Next"), Vector2(300, 84), 34)
 	button_next.pressed.connect(_on_button_next_pressed)
 	button_next.visible = false
 	ui["bottom"].add_child(button_next)
@@ -65,12 +65,12 @@ func _set_text_stats():
 			var col = "#7fe08a" if v > 0 else "#ff7a6a"
 			parts.append("[color=" + col + "]" + GameData.label(p) + ((" +" if v > 0 else " ") + str(v)) + "[/color]")
 	var power = GameData.PowerData.POWERS.get(player_id, null)
-	var txt = "[center][font_size=44][color=#ff7a50]" + hero["name"] + "[/color][/font_size]  [color=#e8c8a8]" + hero["title"] + "[/color]\n"
-	txt += "[color=#f5e0cc]" + hero["bio"] + "[/color]\n"
-	txt += "[color=#ffd66b]" + hero["perk"] + "[/color]\n"
+	var txt = "[center][font_size=44][color=#ff7a50]" + hero["name"] + "[/color][/font_size]  [color=#e8c8a8]" + Loc.t(hero["title"]) + "[/color]\n"
+	txt += "[color=#f5e0cc]" + Loc.t(hero["bio"]) + "[/color]\n"
+	txt += "[color=#ffd66b]" + Loc.t(hero["perk"]) + "[/color]\n"
 	txt += "   ".join(parts)
 	if power != null:
-		txt += "\n[color=#7fd8ff]Super power: " + power["name"] + "[/color] - [color=#cfe8f5]" + power["desc"] + "[/color]"
+		txt += "\n[color=#7fd8ff]" + Loc.t("Super power: %1$s", [Loc.t(power["name"])]) + "[/color] - [color=#cfe8f5]" + Loc.t(power["desc"]) + "[/color]"
 	text_stats.text = txt + "[/center]"
 	info_frame.visible = true
 

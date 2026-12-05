@@ -7,7 +7,7 @@ const INTRO := [
 	"It started as a joke at a midnight gathering.\n\nJRXD dropped his darkest track yet: a ninety-minute sequence called RIFT PROTOCOL. Estrag0n had tuned it to the same brain rhythms he spent years measuring in the lab.",
 	"The dancefloor went quiet.\n\nThe bass folded the air. The sky tore open like wet paper, and something looked back through the gap.",
 	"Behind the tear was an interdimensional hell: ember fields, bone orchards, screaming veins. It is a farm. The Hell Aliens harvest suffering, and they just found four new livestock.",
-	"Estrag0n. JRXD. Donjimbo. Voozaah.\n\nThe Rift swallowed them one by one and scattered them across the pit.",
+	"Voozaah. Donjimbo. Estrag0n. JRXD.\n\nThe Rift swallowed them one by one and scattered them across the pit.",
 	"The aliens will not let anyone leave. Every pulse of the Rift sends a new wave to keep you inside and keep you suffering.\n\nSurvive the waves. Break the Wardens. Find the exit.\n\nChoose your hero.",
 ]
 
@@ -52,12 +52,12 @@ static func zone_name(wave: int) -> String:
 	for z in ZONES:
 		if wave >= z[0]:
 			name = z[1]
-	return name
+	return Loc.t(name)
 
 static func wave_line(wave: int) -> String:
 	if WAVE_LINES.has(wave):
-		return WAVE_LINES[wave]
-	return GENERIC_WAVE_LINES[wave % GENERIC_WAVE_LINES.size()]
+		return Loc.t(WAVE_LINES[wave])
+	return Loc.t(GENERIC_WAVE_LINES[wave % GENERIC_WAVE_LINES.size()])
 
 static func ending_for(hero_id: String) -> String:
-	return ENDINGS.get(hero_id, "") + "\n\n" + ENDING_COMMON
+	return Loc.t(ENDINGS.get(hero_id, "")) + "\n\n" + Loc.t(ENDING_COMMON)

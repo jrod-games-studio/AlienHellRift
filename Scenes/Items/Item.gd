@@ -35,7 +35,7 @@ func refresh_level():
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(badge)
-	badge.text = "Lv." + str(level)
+	badge.text = Loc.t("Lv.%1$s", [level])
 	badge.add_theme_color_override("font_color", GameData.WEAPON_LEVEL_COLORS[level - 1].lightened(0.1))
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.

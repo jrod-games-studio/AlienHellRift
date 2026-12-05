@@ -54,14 +54,14 @@ func _cast(player):
 		"1":
 			Fx.ring(pos, v("range"), Color(0.4, 0.9, 1.0), 0.7)
 			AudioManager.play(["power_trance", "power_trance1", "power_trance2", "power_trance3", "power_trance4"][randi() % 5], -7.0, 1.0, 0.02)
-			Fx.float_text(pos + Vector2(0, -50), "TRANCE", Color(0.5, 0.95, 1.0))
+			Fx.float_text(pos + Vector2(0, -50), Loc.t("TRANCE"), Color(0.5, 0.95, 1.0))
 			for e in _enemies_in_range(v("range")):
 				e.freeze(v("duration"), v("vuln"))
 		"2":
 			Fx.ring(pos, v("range"), Color(1.0, 0.45, 0.95), 0.7)
 			AudioManager.play("power_charm", 0.0, 1.0, 0.02)
 			AudioManager.play(["jrxd_hehe", "jrxd_welcome"][randi() % 2], 2.0, 1.0, 0.03)
-			Fx.float_text(pos + Vector2(0, -50), "SYMPATHY", Color(1.0, 0.6, 1.0))
+			Fx.float_text(pos + Vector2(0, -50), Loc.t("SYMPATHY"), Color(1.0, 0.6, 1.0))
 			for e in _enemies_in_range(v("range")):
 				e.charm(v("duration"), v("damage"))
 		"3":
@@ -69,12 +69,12 @@ func _cast(player):
 			spin_tick = 0.0
 			AudioManager.play("power_spin", 0.0, 1.0, 0.02)
 			AudioManager.play(["donjimbo_yeah", "donjimbo_woo"][randi() % 2], 2.0, 1.0, 0.03)
-			Fx.float_text(pos + Vector2(0, -50), "BREAKDANCE!", Color(1.0, 0.8, 0.3))
+			Fx.float_text(pos + Vector2(0, -50), Loc.t("BREAKDANCE!"), Color(1.0, 0.8, 0.3))
 		"4":
 			Fx.ring(pos, v("range"), Color(0.9, 0.2, 0.3), 0.7)
 			Fx.shake(5.0, 0.3)
 			AudioManager.play("power_rap", 0.0, 1.0, 0.02)
-			Fx.float_text(pos + Vector2(0, -50), "HORROR RAP", Color(1.0, 0.3, 0.35))
+			Fx.float_text(pos + Vector2(0, -50), Loc.t("HORROR RAP"), Color(1.0, 0.3, 0.35))
 			for e in _enemies_in_range(v("range")):
 				e.doom(randf_range(0.5, 1.1), v("damage"), v("blast"))
 

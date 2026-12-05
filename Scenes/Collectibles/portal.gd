@@ -51,5 +51,5 @@ func _on_body(body):
 		return
 	entered = true
 	AudioManager.play("victory")
-	Fx.float_text(global_position, "ESCAPE!", Color(0.7, 0.95, 1.0))
+	Fx.float_text(global_position, Loc.t("ESCAPE!"), Color(0.7, 0.95, 1.0))
 	GameData.flag_game_won = true

@@ -70,6 +70,6 @@ func _on_body(body):
 	taken = true
 	body.give_buff(kind)
 	Fx.pickup(global_position, KINDS[kind]["color"])
-	Fx.float_text(global_position + Vector2(0, -30), KINDS[kind]["text"], KINDS[kind]["color"])
+	Fx.float_text(global_position + Vector2(0, -30), Loc.t(KINDS[kind]["text"]), KINDS[kind]["color"])
 	AudioManager.play("heal" if kind == "heal" else ("shield" if kind == "shield" else "powerup"))
 	queue_free()

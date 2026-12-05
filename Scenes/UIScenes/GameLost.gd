@@ -26,7 +26,7 @@ func show_window():
 		score_label.offset_top = 200
 		score_label.offset_bottom = 250
 		add_child(score_label)
-	score_label.text = "Score " + str(GameData.score) + "   (best " + str(max(Leaderboard.best, GameData.score)) + ")"
+	score_label.text = Loc.t("Score %1$s   (best %2$s)", [GameData.score, max(Leaderboard.best, GameData.score)])
 	#GameData.player.remove_from_scene()
 	# TODO:
 	# GameData.player.set_pre_death()
@@ -43,7 +43,7 @@ func _update_revive_label():
 	var l = get_node_or_null("MarginContainer/VBoxContainer/Control2/ReviveButton/Label")
 	if l == null:
 		return
-	var txt = "Revive (" + str(GameData.revives_left) + " free)" if GameData.revives_left > 0 else "Revive (watch ad)"
+	var txt = Loc.t("Revive (%1$s free)", [GameData.revives_left]) if GameData.revives_left > 0 else Loc.t("Revive (watch ad)")
 	if l is RichTextLabel:
 		l.bbcode_enabled = true
 		l.offset_left = -230

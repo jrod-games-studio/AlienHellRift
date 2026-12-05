@@ -15,6 +15,7 @@ extends Node2D
 var map1 = preload("res://Scenes/Maps/Map1.tscn")
 const MapGen = preload("res://Singletons/map_gen.gd")
 const World = preload("res://Scenes/MainScenes/world.gd")
+const PowerupScript = preload("res://Scenes/Collectibles/powerup.gd")
 var world = null
 var prop_scene = preload("res://Scenes/Props/prop.gd")
 
@@ -36,6 +37,12 @@ var flag_weapon3 = false
 
 # time counter
 var passed_time_wave = 0
+
+# when the timer hits 0 the spawning stops and the wave is won once every enemy is dead
+var clearing = false
+var clear_label = null
+var clear_blink = 0.0
+var clear_empty_t = 0.0
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -108,6 +115,7 @@ func _process(delta):
 	if not GameData.flag_game_lost and not GameData.flag_game_won:
 		spawn_enemies(delta)
 		update_time_counter(delta)
+		_update_clearing(delta)
 		_update_boss()
 		_ambient(delta)
 		_update_low_hp(delta)
@@ -157,7 +165,7 @@ func _open_portal():
 	portal.set_script(load("res://Scenes/Collectibles/portal.gd"))
 	portal.position = boss_pos
 	add_child(portal)
-	_show_banner_text("THE RIFT TEARS OPEN!\nRun for the portal - leave hell behind!", Color(0.6, 0.95, 1.0), 5.0)
+	_show_banner_text(Loc.t("THE RIFT TEARS OPEN!") + "\n" + Loc.t("Run for the portal - leave hell behind!"), Color(0.6, 0.95, 1.0), 5.0)
 
 func _create_boss_bar():
 	boss_bar = TextureProgressBar.new()
@@ -195,7 +203,7 @@ func _update_boss_bar():
 	var show_bar = boss.flag_indicator_over and GameData.wave != 10   # wave 10: only the timer matters
 	boss_bar.visible = show_bar
 	boss_label.visible = show_bar
-	boss_label.text = str(boss.data["name"])
+	boss_label.text = Loc.t(str(boss.data["name"]))
 	boss_bar.max_value = boss.hp_max
 	boss_bar.value = max(0.0, boss.hp)
 
@@ -220,7 +228,7 @@ func _update_score_hud():
 		score_label.offset_top = 14
 		score_label.offset_bottom = 54
 		$UI.add_child(score_label)
-	score_label.text = "Score " + str(GameData.score)
+	score_label.text = Loc.t("Score %1$s", [GameData.score])
 
 var power_label = null
 
@@ -238,12 +246,12 @@ func _update_power_hud():
 		power_label.size = Vector2(600, 32)
 		$UI.add_child(power_label)
 	var info = GameData.hero_power()
-	var txt = info["name"] + " Lv." + str(GameData.power_level()) + "   "
+	var txt = Loc.t(info["name"]) + " " + Loc.t("Lv.%1$s", [GameData.power_level()]) + "   "
 	if p.power.spin_t > 0.0:
-		txt += "ACTIVE"
+		txt += Loc.t("ACTIVE")
 		power_label.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
 	elif p.power.is_ready():
-		txt += "READY"
+		txt += Loc.t("READY")
 		power_label.add_theme_color_override("font_color", Color(0.5, 1.0, 0.6))
 	else:
 		txt += str(snapped(p.power.time_left(), 0.1)) + "s"
@@ -270,7 +278,7 @@ func _update_buff_hud():
 			$UI.add_child(l)
 			buff_labels[k] = l
 		if active:
-			var txt = k.to_upper() + "  " + str(snapped(p.buffs[k], 0.1)) + "s"
+			var txt = Loc.t(PowerupScript.KINDS[k]["name"]) + "  " + str(snapped(p.buffs[k], 0.1)) + "s"
 			if k == "shield":
 				txt += "  (" + str(int(p.shield_hp)) + ")"
 			buff_labels[k].text = txt
@@ -323,7 +331,50 @@ func update_time_counter(delta):
 		GameData.tmp_time_left -= 1
 		update_HUD()
 		
-	if GameData.tmp_time_left <= 0 and not _is_final_wave():
+	if GameData.tmp_time_left <= 0 and not _is_final_wave() and not clearing:
+		_start_clearing()
+
+func _alive_enemies() -> int:
+	var n = 0
+	for e in enemy_array:
+		if is_instance_valid(e) and not e.dead:
+			n += 1
+	return n
+
+func _start_clearing():
+	clearing = true
+	spawn_time_cnt = -1.0e9          # no more spawns this wave
+	get_node("UI/HUD/BoxContainer").visible = false
+	clear_label = Label.new()
+	clear_label.name = "ClearWave"
+	clear_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	clear_label.offset_top = 20
+	clear_label.offset_bottom = 130
+	clear_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	clear_label.add_theme_font_override("font", load("res://Assets/Fonts/PixelCustom/pixel_clean_zero.ttf"))
+	clear_label.add_theme_font_size_override("font_size", 40)
+	clear_label.add_theme_color_override("font_color", Color(1.0, 0.35, 0.25))
+	clear_label.add_theme_color_override("font_outline_color", Color(0.15, 0.0, 0.03))
+	clear_label.add_theme_constant_override("outline_size", 10)
+	clear_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	$UI.add_child(clear_label)
+	AudioManager.play("boss_roar", -10.0)
+
+func _update_clearing(delta):
+	if not clearing:
+		return
+	var left = _alive_enemies()
+	clear_blink += delta
+	if clear_label != null:
+		clear_label.text = Loc.t("CLEAR THE WAVE!") + "\n" + Loc.t("%1$s enemies left", [left])
+		clear_label.modulate.a = 0.35 + 0.65 * (0.5 + 0.5 * cos(clear_blink * 7.0))
+	# a short grace period: splitters spawn their children in the frame they die
+	clear_empty_t = clear_empty_t + delta if left == 0 else 0.0
+	if clear_empty_t >= 0.4:
+		clearing = false
+		if clear_label != null:
+			clear_label.queue_free()
+			clear_label = null
 		GameData.flag_game_won = true
 	
 func spawn_enemies(delta):
@@ -403,10 +454,10 @@ func _show_banner_text(text, color = Color(1.0, 0.85, 0.6), hold = 2.0):
 
 func _show_banner():
 	var w = GameData.wave
-	var text = "WAVE " + str(w) + "  -  " + GameData.StoryData.zone_name(w) + "\n" + GameData.StoryData.wave_line(w)
+	var text = Loc.t("WAVE %1$s", [w]) + "  -  " + GameData.StoryData.zone_name(w) + "\n" + GameData.StoryData.wave_line(w)
 	var boss_id = GameData.EnemyData.boss_for(w)
 	if boss_id != "":
-		text = GameData.enemy_data[boss_id]["title"] + "\n" + GameData.StoryData.wave_line(w)
+		text = Loc.t(GameData.enemy_data[boss_id]["title"]) + "\n" + GameData.StoryData.wave_line(w)
 	_show_banner_text(text, Color(1.0, 0.85, 0.6), 3.0)
 
 func remove_enemies():
@@ -539,6 +590,10 @@ func update_hearts():
 
 func init_HUD():
 	update_hearts()
+	for path in ["UI/HUD/Score/Label", "UI/HUD/BoxContainer/Time/Label"]:
+		var te = get_node_or_null(path)
+		if te != null:
+			te.text = Loc.t("Score:") if path.contains("Score") else Loc.t("Time: ")
 	# the final boss fight has no timer
 	get_node("UI/HUD/BoxContainer").visible = not _is_final_wave()
 	hp_bar_node.max_value = GameData.player.stats["hp_max"]
@@ -552,7 +607,7 @@ func init_HUD():
 func update_HUD():
 	hp_bar_node.value = GameData.player.hp
 	money_node.text = str(GameData.money)
-	time_node.text = "BOSS" if (_is_final_wave() and GameData.tmp_time_left <= 0) else str(max(0, GameData.tmp_time_left))
+	time_node.text = Loc.t("BOSS") if (_is_final_wave() and GameData.tmp_time_left <= 0) else str(max(0, GameData.tmp_time_left))
 	_update_xp_level()
 
 func _xp_for_level(l):
@@ -573,7 +628,7 @@ func _update_xp_level():
 	var need = _xp_for_level(next_level)
 	xp_bar_node.max_value = need
 	xp_bar_node.value = GameData.xp - (total - need)
-	level_node.text = "Lvl." + str(GameData.level) + "  (+" + str(GameData.pending_upgrades) + ")" if GameData.pending_upgrades > 0 else "Lvl." + str(GameData.level)
+	level_node.text = Loc.t("Lvl.%1$s", [GameData.level]) + ("  (+" + str(GameData.pending_upgrades) + ")" if GameData.pending_upgrades > 0 else "")
 
 func _on_level_up():
 	# +1 max hp right away (the stat is re-applied from the level every wave)
@@ -583,7 +638,7 @@ func _on_level_up():
 		Fx.pickup(GameData.player.global_position, Color(1.0, 0.9, 0.3))
 		hp_bar_node.max_value = GameData.player.stats["hp_max"]
 	AudioManager.play("levelup", -3.0)
-	_show_banner_text("LEVEL UP!  upgrade your super power after the wave", Color(1.0, 0.9, 0.3))
+	_show_banner_text(Loc.t("LEVEL UP!  upgrade your super power after the wave"), Color(1.0, 0.9, 0.3))
 
 var win_started = false
 

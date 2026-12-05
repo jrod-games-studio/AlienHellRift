@@ -26,7 +26,7 @@ func _add_title():
 	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(title)
 	var tag = Label.new()
-	tag.text = "Fight your way out of the Rift."
+	tag.text = Loc.t("Fight your way out of the Rift.")
 	tag.add_theme_font_override("font", font)
 	tag.add_theme_font_size_override("font_size", 32)
 	tag.add_theme_color_override("font_color", Color(0.9, 0.75, 0.65))
@@ -41,7 +41,7 @@ func _add_bottom_bar():
 	var UIKit = preload("res://Scenes/UIScenes/ui_kit.gd")
 	var Popups = preload("res://Scenes/UIScenes/menu_popups.gd")
 	if Leaderboard.best > 0:
-		var best = UIKit.label("Best score " + str(Leaderboard.best), 30, Color(1.0, 0.9, 0.5))
+		var best = UIKit.label(Loc.t("Best score %1$s", [Leaderboard.best]), 30, Color(1.0, 0.9, 0.5))
 		best.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 		best.offset_left = -300
 		best.offset_right = 300
@@ -59,8 +59,8 @@ func _add_bottom_bar():
 	var sfx = UIKit.button("", Vector2(250, 80), 26)
 	var music = UIKit.button("", Vector2(250, 80), 26)
 	var refresh = func():
-		sfx.text = "Sound: " + ("ON" if AudioManager.sfx_enabled else "OFF")
-		music.text = "Music: " + ("ON" if AudioManager.music_enabled else "OFF")
+		sfx.text = Loc.t("Sound: ON") if AudioManager.sfx_enabled else Loc.t("Sound: OFF")
+		music.text = Loc.t("Music: ON") if AudioManager.music_enabled else Loc.t("Music: OFF")
 	refresh.call()
 	sfx.pressed.connect(func():
 		AudioManager.set_sfx_enabled(not AudioManager.sfx_enabled)
@@ -70,10 +70,10 @@ func _add_bottom_bar():
 		refresh.call())
 	row.add_child(sfx)
 	row.add_child(music)
-	var lb = UIKit.button("Highscores", Vector2(250, 80), 26)
+	var lb = UIKit.button(Loc.t("Highscores"), Vector2(250, 80), 26)
 	lb.pressed.connect(func(): Popups.show_leaderboard(self))
 	row.add_child(lb)
-	var about = UIKit.button("About / Donate", Vector2(290, 80), 26)
+	var about = UIKit.button(Loc.t("About / Donate"), Vector2(290, 80), 26)
 	about.pressed.connect(func(): Popups.show_about(self))
 	row.add_child(about)
 

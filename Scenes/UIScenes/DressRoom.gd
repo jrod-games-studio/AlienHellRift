@@ -12,7 +12,7 @@ func _ready():
 	UIKit.add_bg(self)
 	hero_id = Dress.current_id
 	var hero = GameData.player_data[hero_id]
-	var title = UIKit.label("Dress room  -  " + hero["name"], 44, Color(1.0, 0.55, 0.35))
+	var title = UIKit.label(Loc.t("Dress room") + "  -  " + hero["name"], 44, Color(1.0, 0.55, 0.35))
 	title.add_theme_constant_override("outline_size", 8)
 	title.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	title.offset_top = 14
@@ -36,25 +36,25 @@ func _ready():
 	rows_box.size = Vector2(740, 600)
 	rows_box.add_theme_constant_override("separation", 6)
 	add_child(rows_box)
-	_add_swatch_row(rows_box, "hair", "Hair", Dress.HAIR_COLORS)
-	_add_swatch_row(rows_box, "top", "Outfit", Dress.CLOTH_COLORS)
-	_add_swatch_row(rows_box, "pants", "Pants", Dress.CLOTH_COLORS)
+	_add_swatch_row(rows_box, "hair", Loc.n("Hair"), Dress.HAIR_COLORS)
+	_add_swatch_row(rows_box, "top", Loc.n("Outfit"), Dress.CLOTH_COLORS)
+	_add_swatch_row(rows_box, "pants", Loc.n("Pants"), Dress.CLOTH_COLORS)
 	_add_chest_row(rows_box)
-	_add_icon_row(rows_box, "head", "Head item", Dress.HEAD_NAMES)
-	_add_icon_row(rows_box, "face", "Face item", Dress.FACE_NAMES)
+	_add_icon_row(rows_box, "head", Loc.n("Head item"), Dress.HEAD_NAMES)
+	_add_icon_row(rows_box, "face", Loc.n("Face item"), Dress.FACE_NAMES)
 	var bottom = HBoxContainer.new()
 	bottom.position = Vector2(30, 690)
 	bottom.size = Vector2(1140, 90)
 	bottom.alignment = BoxContainer.ALIGNMENT_CENTER
 	bottom.add_theme_constant_override("separation", 24)
 	add_child(bottom)
-	var b_rand = UIKit.button("Surprise me", Vector2(280, 80), 28)
+	var b_rand = UIKit.button(Loc.t("Surprise me"), Vector2(280, 80), 28)
 	b_rand.pressed.connect(func(): Dress.randomize_choice(hero_id); _refresh())
 	bottom.add_child(b_rand)
-	var b_reset = UIKit.button("Reset", Vector2(220, 80), 28)
+	var b_reset = UIKit.button(Loc.t("Reset"), Vector2(220, 80), 28)
 	b_reset.pressed.connect(func(): Dress.reset(hero_id); _refresh())
 	bottom.add_child(b_reset)
-	var b_done = UIKit.button("Done", Vector2(280, 80), 32)
+	var b_done = UIKit.button(Loc.t("Done"), Vector2(280, 80), 32)
 	b_done.pressed.connect(_on_done)
 	bottom.add_child(b_done)
 	_refresh()
@@ -64,7 +64,7 @@ func _on_done():
 	get_tree().change_scene_to_file("res://Scenes/UIScenes/PlayerSelection.tscn")
 
 func _row_label(parent, text):
-	var l = UIKit.label(text, 22, Color(1.0, 0.85, 0.6), HORIZONTAL_ALIGNMENT_LEFT)
+	var l = UIKit.label(Loc.t(text), 22, Color(1.0, 0.85, 0.6), HORIZONTAL_ALIGNMENT_LEFT)
 	parent.add_child(l)
 
 func _add_swatch_row(parent, key, text, colors):
@@ -80,7 +80,7 @@ func _add_swatch_row(parent, key, text, colors):
 		b.set_meta("value", i)
 		b.set_meta("color", colors[i - 1] if i > 0 else Color(0.3, 0.3, 0.34))
 		if i == 0:
-			b.text = "orig"
+			b.text = Loc.t("orig")
 			b.add_theme_font_size_override("font_size", 14)
 		b.pressed.connect(_on_pick.bind(key, i))
 		flow.add_child(b)
@@ -99,25 +99,25 @@ func _add_icon_row(parent, key, text, names):
 		b.set_meta("color", Color(0.16, 0.07, 0.14))
 		b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		if i == 0:
-			b.text = "none"
+			b.text = Loc.t("none")
 			b.add_theme_font_size_override("font_size", 14)
 		else:
 			b.icon = load("res://Assets/Dress/" + key + "_" + str(i) + ".png")
 			b.expand_icon = true
-			b.tooltip_text = names[i - 1]
+			b.tooltip_text = Loc.t(names[i - 1])
 		b.pressed.connect(_on_pick.bind(key, i))
 		flow.add_child(b)
 
 func _add_chest_row(parent):
-	_row_label(parent, "T-shirt symbol")
+	_row_label(parent, Loc.n("T-shirt symbol"))
 	var flow = HFlowContainer.new()
 	flow.add_theme_constant_override("h_separation", 6)
 	parent.add_child(flow)
 	rows["chest"] = flow
 	var default_file = int(Dress.DEFAULT_CHEST.get(hero_id, 0))
-	var entries = [[0, "orig"]]
+	var entries = [[0, Loc.t("orig")]]
 	if default_file > 0:
-		entries.append([1, "none"])
+		entries.append([1, Loc.t("none")])
 	for k in range(1, Dress.CHEST_NAMES.size() + 1):
 		if k != default_file:
 			entries.append([k + 1, ""])
@@ -134,7 +134,7 @@ func _add_chest_row(parent):
 		else:
 			b.icon = load("res://Assets/Dress/chest_" + str(e[0] - 1) + ".png")
 			b.expand_icon = true
-			b.tooltip_text = Dress.CHEST_NAMES[e[0] - 2]
+			b.tooltip_text = Loc.t(Dress.CHEST_NAMES[e[0] - 2])
 		b.pressed.connect(_on_pick.bind("chest", e[0]))
 		flow.add_child(b)
 

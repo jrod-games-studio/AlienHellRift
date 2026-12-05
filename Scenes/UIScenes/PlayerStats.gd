@@ -22,17 +22,17 @@ func _build():
 	layer = CanvasLayer.new()
 	layer.layer = 20
 	add_child(layer)
-	var pop = UIKit.popup(layer, "Stats", Vector2(1000, 740))
+	var pop = UIKit.popup(layer, Loc.t("Stats"), Vector2(1000, 740))
 	var box = pop["box"]
 	var tabs = HBoxContainer.new()
 	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
 	tabs.add_theme_constant_override("separation", 18)
 	box.add_child(tabs)
-	tab_primary = UIKit.button("Primary", Vector2(260, 64), 28)
+	tab_primary = UIKit.button(Loc.t("Primary"), Vector2(260, 64), 28)
 	tab_primary.pressed.connect(func(): _select(true))
 	UIKit.add_highlight(tab_primary)
 	tabs.add_child(tab_primary)
-	tab_secondary = UIKit.button("Secondary", Vector2(260, 64), 28)
+	tab_secondary = UIKit.button(Loc.t("Secondary"), Vector2(260, 64), 28)
 	tab_secondary.pressed.connect(func(): _select(false))
 	UIKit.add_highlight(tab_secondary)
 	tabs.add_child(tab_secondary)
@@ -46,7 +46,7 @@ func _build():
 	grid.add_theme_constant_override("h_separation", 14)
 	grid.add_theme_constant_override("v_separation", 12)
 	scroll.add_child(grid)
-	var close_btn = UIKit.button("Back", Vector2(260, 66), 28)
+	var close_btn = UIKit.button(Loc.t("Back"), Vector2(260, 66), 28)
 	close_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	close_btn.pressed.connect(close)
 	box.add_child(close_btn)
@@ -83,16 +83,16 @@ func _secondary_entries():
 	var fire_rate = (1.0 / max(0.05, interval) - 1.0) * 100.0
 	var weapons = p.weapon_count()
 	return [
-		["armor", "Damage reduction", snapped(clamp(float(s["armor"]), -50.0, 80.0), 0.1), "%", true],
-		["dodge", "Dodge chance", snapped(min(float(s["dodge"]), 60.0), 0.1), "%", true],
-		["speed", "Move speed", snapped(float(p.speed), 1.0), " px/s", false],
-		["attack_speed", "Fire rate", snapped(fire_rate, 0.1), "%", true],
-		["crit_chance", "Crit chance", snapped(clamp(float(s["crit_chance"]), 0.0, 100.0), 0.1), "%", true],
-		["range_collectible", "Pickup radius", 138.0 + float(s["range_collectible"]), " px", false],
-		["hp_regeneration", "Regeneration", float(s["hp_regeneration"]), " HP/s", true],
-		["harvesting", "Next wave bonus", float(s["harvesting"]), " coins+xp", true],
-		["engineering", "Weapons carried", float(weapons), " / " + str(p.NUM_WEAPON_SLOTS), false],
-		["hp_max", "Free revives", float(GameData.revives_left), " / " + str(GameData.FREE_REVIVES), false],
+		["armor", Loc.n("Damage reduction"), snapped(clamp(float(s["armor"]), -50.0, 80.0), 0.1), "%", true],
+		["dodge", Loc.n("Dodge chance"), snapped(min(float(s["dodge"]), 60.0), 0.1), "%", true],
+		["speed", Loc.n("Move speed"), snapped(float(p.speed), 1.0), " px/s", false],
+		["attack_speed", Loc.n("Fire rate"), snapped(fire_rate, 0.1), "%", true],
+		["crit_chance", Loc.n("Crit chance"), snapped(clamp(float(s["crit_chance"]), 0.0, 100.0), 0.1), "%", true],
+		["range_collectible", Loc.n("Pickup radius"), 138.0 + float(s["range_collectible"]), " px", false],
+		["hp_regeneration", Loc.n("Regeneration"), float(s["hp_regeneration"]), " HP/s", true],
+		["harvesting", Loc.n("Next wave bonus"), float(s["harvesting"]), Loc.n(" coins+xp"), true],
+		["engineering", Loc.n("Weapons carried"), float(weapons), " / " + str(p.NUM_WEAPON_SLOTS), false],
+		["hp_max", Loc.n("Free revives"), float(GameData.revives_left), " / " + str(GameData.FREE_REVIVES), false],
 	]
 
 func _entry(key, text, value, suffix, colored):
@@ -114,7 +114,7 @@ func _entry(key, text, value, suffix, colored):
 	if ResourceLoader.exists(path):
 		icon.texture = load(path)
 	row.add_child(icon)
-	var name_l = UIKit.label(text, 24, Color(0.96, 0.88, 0.8), HORIZONTAL_ALIGNMENT_LEFT)
+	var name_l = UIKit.label(Loc.t(text), 24, Color(0.96, 0.88, 0.8), HORIZONTAL_ALIGNMENT_LEFT)
 	name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	name_l.clip_text = true
@@ -128,7 +128,7 @@ func _entry(key, text, value, suffix, colored):
 		txt = "+" + txt
 	elif colored and value < 0:
 		col = Color(1.0, 0.31, 0.31)
-	var val_l = UIKit.label(txt + suffix, 26, col, HORIZONTAL_ALIGNMENT_RIGHT)
+	var val_l = UIKit.label(txt + Loc.t(suffix), 26, col, HORIZONTAL_ALIGNMENT_RIGHT)
 	val_l.autowrap_mode = TextServer.AUTOWRAP_OFF
 	val_l.custom_minimum_size = Vector2(150, 0)
 	val_l.size_flags_vertical = Control.SIZE_SHRINK_CENTER

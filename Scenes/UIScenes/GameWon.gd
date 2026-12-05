@@ -6,7 +6,7 @@ func _ready():
 	preload("res://Scenes/UIScenes/ui_kit.gd").add_bg(self)
 	get_tree().paused = false
 	var title = get_node("MarginContainer/VBoxContainer/Control/RichTextLabel")
-	title.text = "Wave " + str(GameData.wave - 1) + " survived"
+	title.text = Loc.t("Wave %1$s survived", [GameData.wave - 1])
 	var line = Label.new()
 	line.text = GameData.StoryData.wave_line(GameData.wave)
 	line.add_theme_font_size_override("font_size", 30)

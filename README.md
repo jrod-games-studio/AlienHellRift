@@ -82,6 +82,31 @@ The only non-generated art is the JRod Games studio splash logo (`Assets/Logo`).
 * Test ids are active. Before release: put your AdMob app id in `project.godot` > `[admob] android_app_id`,
   your rewarded unit id in `Ads.REWARDED_ID`, and set `Ads.USE_TEST_ADS = false`.
 
+## Translation (Google Play automatic app-string translation)
+
+* All English game text lives in `localization/strings.xml` (Android string resources). It is **generated** -
+  never edit it by hand. After adding or changing any text run:
+
+      godot --headless --path . --script tools/extract_strings.gd
+
+  It collects every `Loc.t("...")` / `Loc.n("...")` in the scripts, `text = "..."` in the scenes and the
+  display texts of the content tables (heroes, weapons, items, enemies, powers, story, dress, credits,
+  stat labels, power-ups) and also writes `localization/strings_en.gd`.
+* Text built in code goes through `Loc.t("English text")`; placeholders use the Android form
+  `Loc.t("Wave %1$s survived", [wave])`. Content texts are translated where they are shown: `Loc.t(hero["bio"])`.
+  Hero names and the game title are never translated.
+* The editor plugin `addons/game_strings` copies `strings.xml` into the Android build on every export, so it is
+  in the app bundle. In Play Console: Grow users > Translations > App strings > add languages, upload a bundle to a
+  draft release, turn on automatic translations. Google adds `values-de/`, `values-fr/` ... to the bundle.
+* At start on Android, `Singletons/Loc.gd` (autoload `Loc`) reads every string in the phone's language through
+  Android and feeds Godot's TranslationServer; Labels and Buttons then translate by themselves.
+
+## Waves
+
+* When the wave timer reaches 0 no more enemies spawn, the timer disappears and "CLEAR THE WAVE! / N enemies left"
+  blinks at the top. The wave is won when every enemy is dead (`game_scene.gd` `_start_clearing` / `_update_clearing`).
+  The final wave (20) still ends through the boss and the portal.
+
 ## Menus, score and leaderboard
 
 * **Fonts** - the pixel font is the project default (`gui/theme/custom_font`), so every label uses it.

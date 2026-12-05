@@ -104,12 +104,12 @@ func refresh():
 		it.refresh_level()
 		var tag = ""
 		if owned >= GameData.MAX_WEAPON_LEVEL:
-			tag = "\n(MAX)"
+			tag = "\n" + Loc.t("(MAX)")
 		elif owned > 0:
-			tag = "\nUPGRADE Lv." + str(owned) + " > " + str(new_level)
-		text_name.text = it.data["name"] + tag
+			tag = "\n" + Loc.t("UPGRADE Lv.%1$s > %2$s", [owned, new_level])
+		text_name.text = Loc.t(it.data["name"]) + tag
 	else:
-		text_name.text = it.data["name"]
+		text_name.text = Loc.t(it.data["name"])
 	text_cost.text = str(it.cost)
 	text_stats.text = _generate_item_description(it)
 
@@ -130,7 +130,7 @@ func _generate_item_description(item):
 				if v < 0:
 					text += "[color=#FF5050]" + GameData.label(key) + ": " + str(v) + "[/color]\n"
 		if item_data.get("flavor", "") != "":
-			text += item_data["flavor"].replace("[", "[lb]") + "\n"
+			text += Loc.t(item_data["flavor"]).replace("[", "[lb]") + "\n"
 	if item.type == "gun" or item.type == "melee":
 		var item_data = GameData.gun_data[item.id] if item.type == "gun" else GameData.melee_data[item.id]
 		for key in GameData.WEAPON_DISPLAY_KEYS:

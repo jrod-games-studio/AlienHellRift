@@ -14,9 +14,9 @@ func _ready():
 	preload("res://Scenes/UIScenes/ui_kit.gd").add_bg(self)
 	var info = GameData.hero_power()
 
-	_label("LEVEL UP!  Lvl." + str(GameData.level) + "   (" + str(GameData.pending_upgrades) + " pick" + ("s" if GameData.pending_upgrades != 1 else "") + " left)", 50, Color(1.0, 0.85, 0.3), 40, 120)
-	_label(info["name"] + "  -  power level " + str(GameData.power_level()), 34, Color(1.0, 0.6, 0.45), 120, 170)
-	_label(info["desc"], 24, Color(0.85, 0.7, 0.65), 170, 250, 120)
+	_label(Loc.t("LEVEL UP!  Lvl.%1$s   (%2$s picks left)", [GameData.level, GameData.pending_upgrades]) if GameData.pending_upgrades != 1 else Loc.t("LEVEL UP!  Lvl.%1$s   (1 pick left)", [GameData.level]), 50, Color(1.0, 0.85, 0.3), 40, 120)
+	_label(Loc.t("%1$s  -  power level %2$s", [Loc.t(info["name"]), GameData.power_level()]), 34, Color(1.0, 0.6, 0.45), 120, 170)
+	_label(Loc.t(info["desc"]), 24, Color(0.85, 0.7, 0.65), 170, 250, 120)
 
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 20)
@@ -83,7 +83,7 @@ func _card(c):
 	var cur = GameData.PowerData.format_value(up, c["cur"])
 	var nxt = GameData.PowerData.format_value(up, c["next"])
 	var l = Label.new()
-	l.text = up["label"] + "\n\n" + cur + "\n>  " + nxt + "\n\n" + str(c["picks"]) + " / " + str(GameData.PowerData.MAX_PICKS)
+	l.text = Loc.t(up["label"]) + "\n\n" + cur + "\n>  " + nxt + "\n\n" + str(c["picks"]) + " / " + str(GameData.PowerData.MAX_PICKS)
 	l.add_theme_font_override("font", font)
 	l.add_theme_font_size_override("font_size", 25)
 	l.add_theme_color_override("font_color", Color(1.0, 0.92, 0.8))
