@@ -120,7 +120,8 @@ The only non-generated art is the JRod Games studio splash logo (`Assets/Logo`).
 * **Music** - drop `menu.ogg`, `game.ogg` (.mp3/.wav also work) into `Assets/Music/` and call `AudioManager.play_music("menu")` / `("game")`; the menu already requests `menu`.
 * **Donation template** - set `DONATE_URL_PAYPAL`, `DONATE_URL_OTHER` or wire Google Play Billing in `_on_donate_google()`; links live in `Singletons/Content/support.gd` and show "not connected yet" while empty.
 * **Score** - every kill gives points (tougher enemies, later waves and quick kill chains are worth more, bosses give a big bonus), +100 x wave per cleared wave and +10000 for escaping through the portal. It is shown on the HUD, the death screen and the story screens.
-* **Highscores** - submitted once per run when you die without reviving (Exit) or win wave 20. `Singletons/Leaderboard.gd` keeps a local top 10 on the device only (no Google Play dependency); the best score is shown in the menu.
+* **Highscores** - submitted once per run when you die without reviving (Exit) or win wave 20. `Singletons/Leaderboard.gd` keeps a local top 10 on the device; the best score is shown in the menu.
+* **Google Play leaderboard** - `Singletons/PlayGames.gd` (autoload `PlayGames`) sends every finished run to the Play Games leaderboard (`[play_games]` ids in project.godot) through the `GodotPlayGames` plugin, and the best local score as soon as the player is signed in. The Highscores popup gets a "Google Play leaderboard" button when the plugin is present.
 * **Revives** - 3 free revives per run (hearts under the HP bar, `GameData.revives_left`); after that `GameLost.gd::_watch_ad_then()` shows a rewarded ad through `Ads` (see Ads above).
 * **Revive** - respawns you at a random map position far from the enemies.
 

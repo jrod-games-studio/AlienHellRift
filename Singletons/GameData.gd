@@ -69,6 +69,7 @@ func submit_score(won):
 		return
 	score_submitted = true
 	Leaderboard.submit(score, player_id, wave if not won else LAST_WAVE, won)
+	PlayGames.submit_score(score)       # Google Play leaderboard (does nothing without the plugin)
 
 var start_values = {
 	"wave": 1,

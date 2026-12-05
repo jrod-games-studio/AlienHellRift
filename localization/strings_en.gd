@@ -259,6 +259,7 @@ const STRINGS := {
 	"t_b09d95ddcba9": "It started as a joke at a midnight gathering.\n\nJRXD dropped his darkest track yet: a ninety-minute sequence called RIFT PROTOCOL. Estrag0n had tuned it to the same brain rhythms he spent years measuring in the lab.",
 	"t_b1d81e19a1a8": "Music: ON",
 	"t_b20e0310c15c": "%1$s  -  power level %2$s",
+	"t_b24318cc0694": "Google Play leaderboard",
 	"t_b34d3ad55a3b": "%Elemental Damage",
 	"t_b3db43ac14a1": "Party hat",
 	"t_b487a496e570": "Warden's Plate",

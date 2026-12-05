@@ -27,6 +27,7 @@ AudioManager="*res://Singletons/AudioManager.gd"
 Fx="*res://Singletons/Fx.gd"
 Leaderboard="*res://Singletons/Leaderboard.gd"
 Ads="*res://Singletons/Ads.gd"
+PlayGames="*res://Singletons/PlayGames.gd"
 
 [display]
 
@@ -55,6 +56,11 @@ theme/custom_font="res://Assets/Fonts/PixelCustom/pixel_clean_zero.ttf"
 2d_physics/layer_3="enemies"
 2d_physics/layer_4="coins"
 2d_physics/layer_5="bullets"
+
+[play_games]
+
+project_id="95614444483"
+leaderboard_id="CgkIw8fCmOQCEAIQAA"
 
 [rendering]
 

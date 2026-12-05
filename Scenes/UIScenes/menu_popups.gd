@@ -100,6 +100,10 @@ static func show_leaderboard(parent):
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 18)
 	box.add_child(row)
+	if PlayGames.available():
+		var gp = UIKit.button(Loc.t("Google Play leaderboard"), Vector2(400, 66), 26)
+		gp.pressed.connect(func(): PlayGames.show_leaderboard())
+		row.add_child(gp)
 	var close = UIKit.button(Loc.t("Close"), Vector2(240, 66), 28)
 	close.pressed.connect(func(): pop["root"].queue_free())
 	row.add_child(close)
