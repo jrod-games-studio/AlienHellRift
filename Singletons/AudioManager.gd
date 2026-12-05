@@ -25,7 +25,7 @@ func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	load_settings()
 	music_player = AudioStreamPlayer.new()
-	music_player.volume_db = -8.0
+	music_player.volume_db = 0.0     # music was -8 dB and sounded about half as loud as the effects
 	add_child(music_player)
 	for n in NAMES:
 		var s = load("res://Assets/Audio/" + n + ".wav")
