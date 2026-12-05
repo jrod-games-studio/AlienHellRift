@@ -21,12 +21,12 @@ config/icon="res://icon.png"
 
 [autoload]
 
-Loc="*res://Singletons/Loc.gd"
 GameData="*res://Singletons/GameData.gd"
 AudioManager="*res://Singletons/AudioManager.gd"
 Fx="*res://Singletons/Fx.gd"
 Leaderboard="*res://Singletons/Leaderboard.gd"
 Ads="*res://Singletons/Ads.gd"
+Loc="*res://Singletons/Loc.gd"
 PlayGames="*res://Singletons/PlayGames.gd"
 
 [display]
@@ -38,7 +38,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/GodotAdMob/plugin.cfg", "res://addons/game_strings/plugin.cfg")
+enabled=PackedStringArray("res://addons/GodotAdMob/plugin.cfg", "res://addons/GodotPlayGames/plugin.cfg")
 
 [gui]
 
