@@ -83,6 +83,7 @@ func _ad_unit() -> String:
 
 func _preload():
 	if _admob != null and _ready_for_ads:
+		print("[Ads] loading rewarded ad ", _ad_unit())
 		_admob.loadRewarded(_ad_unit())
 
 
@@ -93,6 +94,7 @@ func _on_initialized(can_request_ads: bool):
 
 
 func _on_failed_to_load(error: String):
+	print("[Ads] rewarded ad FAILED to load: ", error)
 	push_warning("Rewarded ad failed to load: " + error)
 
 
@@ -101,6 +103,7 @@ func _on_earned(_type: String, _amount: int):
 
 
 func _on_failed_to_show(error: String):
+	print("[Ads] rewarded ad FAILED to show: ", error)
 	push_warning("Rewarded ad failed to show: " + error)
 	_finish(true)
 
