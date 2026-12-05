@@ -647,6 +647,8 @@ func on_game_won():
 	if win_started:
 		return
 	win_started = true
+	if _is_final_wave():
+		AudioManager.play_music_reversed()     # escaped the Rift: the music rewinds from where it is
 	# the hero leaves through a plasma portal; the next screen only appears when that animation is done
 	var p = GameData.player
 	if p != null and is_instance_valid(p) and p.is_inside_tree():

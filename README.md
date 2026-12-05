@@ -127,7 +127,7 @@ The only non-generated art is the JRod Games studio splash logo (`Assets/Logo`).
 
 * **Fonts** - the pixel font is the project default (`gui/theme/custom_font`), so every label uses it.
 * **Main menu** - Sound / Music toggles (saved in `user://settings.cfg`, see `AudioManager`), Highscores and About / Donate popups (`Scenes/UIScenes/menu_popups.gd`).
-* **Music** - `Assets/Music/music.ogg` loops through the whole game (menu and waves, it keeps playing between screens). Optional own tracks: `menu.ogg` / `game.ogg` (.mp3/.wav also work) are used instead when present.
+* **Music** - `Assets/Music/music.ogg` loops through the whole game (menu and waves, it keeps playing between screens). Optional own tracks: `menu.ogg` / `game.ogg` (.mp3/.wav also work) are used instead when present. On victory (escaping through the final portal) the music plays backwards from the current position: `music_reversed.ogg`, made with `ffmpeg -i music.ogg -af areverse -c:a libvorbis -q:a 1 music_reversed.ogg` (redo it when you change the track).
 * **Donation template** - set `DONATE_URL_PAYPAL`, `DONATE_URL_OTHER` or wire Google Play Billing in `_on_donate_google()`; links live in `Singletons/Content/support.gd` and show "not connected yet" while empty.
 * **Score** - every kill gives points (tougher enemies, later waves and quick kill chains are worth more, bosses give a big bonus), +100 x wave per cleared wave and +10000 for escaping through the portal. It is shown on the HUD, the death screen and the story screens.
 * **Highscores** - submitted once per run when you die without reviving (Exit) or win wave 20. `Singletons/Leaderboard.gd` keeps a local top 10 on the device; the best score is shown in the menu.

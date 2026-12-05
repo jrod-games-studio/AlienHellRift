@@ -9,6 +9,7 @@ const UIKit = preload("res://Scenes/UIScenes/ui_kit.gd")
 const StatBars = preload("res://Scenes/UIScenes/stat_bars.gd")
 const ITEM_SCENE = preload("res://Scenes/Items/Item.tscn")
 const SHOP_ITEM_SCENE = preload("res://Scenes/Items/ShopItem.tscn")
+const ShopCard = preload("res://Scenes/Items/ShopItem.gd")
 const LEFT_W = 548
 const WEAPON_SLOT = 62
 const ITEM_SLOT = 50
@@ -23,6 +24,7 @@ var hero_sprite = null
 var hero_holder = null
 var fx_layer = null
 var weapon_slots = {}       # "gun3" -> slot node (fly target)
+var left_panel = null
 @onready var player_stats = get_node("SlotPlayerStats/PlayerStats")
 
 
@@ -36,6 +38,18 @@ func _ready():
 	bars.set_values(StatBars.compute())
 	_update_UI()
 	move_child(get_node("SlotPlayerStats"), -1)     # the stats popup stays on top
+	_relayout()
+	get_viewport().size_changed.connect(_relayout)
+
+
+# wide phone screens (the game stretches to the full width): longer stat bars on the left and as many
+# shop columns as fit on the right, so both halves stay filled
+func _relayout():
+	var w = get_viewport_rect().size.x
+	var lw = clamp(w * 0.42, LEFT_W, 760.0)
+	left_panel.custom_minimum_size.x = lw
+	var right_w = w - lw - 14 * 3 - 32
+	shop_list.columns = max(3, int((right_w + 10) / (ShopCard.SIZES[true]["w"] + 10)))
 
 
 func _process(_delta):
@@ -104,6 +118,7 @@ func _build():
 
 	# ---- left: hero, bars, inventory
 	var left = _panel(LEFT_W)
+	left_panel = left
 	main.add_child(left)
 	var lv = VBoxContainer.new()
 	lv.add_theme_constant_override("separation", 4)

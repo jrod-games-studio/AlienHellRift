@@ -130,6 +130,23 @@ func play_music(track, force = false):
 	music_player.play()
 	music_path = path
 
+# Victory: the music runs backwards from where it is right now (like the Rift rewinding).
+# Needs <track>_reversed.ogg next to the track (made with: ffmpeg -i music.ogg -af areverse -c:a libvorbis -q:a 1 music_reversed.ogg).
+func play_music_reversed():
+	if not music_enabled or music_path == "" or not music_player.playing or music_path.contains("_reversed"):
+		return
+	var rpath = music_path.get_basename() + "_reversed." + music_path.get_extension()
+	if not ResourceLoader.exists(rpath):
+		return
+	var pos = music_player.get_playback_position()
+	var length = music_player.stream.get_length()
+	var st = load(rpath)
+	if st is AudioStreamOggVorbis or st is AudioStreamMP3:
+		st.loop = false
+	music_player.stream = st
+	music_player.play(clamp(length - pos, 0.0, max(0.0, st.get_length() - 0.05)))
+	music_path = rpath
+
 # the labels baked into the button scenes sit a bit too high: stretch them over the button and centre them
 func _center_button_label(btn):
 	if not is_instance_valid(btn):
