@@ -3,3 +3,8 @@
 __pycache__/
 *.apk
 *.aab
+/android/
+
+# Android build template + Gradle output (recreate with Project > Install Android Build Template)
+android/
+*.idsig
