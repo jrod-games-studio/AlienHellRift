@@ -10,6 +10,12 @@ var text_cost = null
 var text_stats = null
 const CARD_W = 270
 const CARD_H = 372
+# compact = the smaller card of the shop grid (ItemSelection): same content, smaller sizes
+var compact = false
+const SIZES = {
+	false: {"w": 270, "h": 372, "name": 26, "name_h": 62, "slot": 112, "item": 0.75, "stats": 18, "coin": 40, "cost": 32},
+	true: {"w": 196, "h": 268, "name": 19, "name_h": 46, "slot": 72, "item": 0.48, "stats": 15, "coin": 28, "cost": 24},
+}
 
 func _lbl(size, color, align = HORIZONTAL_ALIGNMENT_CENTER):
 	var l = Label.new()
@@ -26,7 +32,8 @@ func _build_layout():
 	# throw away the old scene layout, build a clean centered card
 	for c in get_children():
 		c.queue_free()
-	custom_minimum_size = Vector2(CARD_W, CARD_H)
+	var z = SIZES[compact]
+	custom_minimum_size = Vector2(z["w"], z["h"])
 	size = custom_minimum_size
 	pivot_offset = custom_minimum_size / 2.0
 	ignore_texture_size = true
@@ -34,23 +41,23 @@ func _build_layout():
 	size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var box = VBoxContainer.new()
 	box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	box.offset_left = 14
-	box.offset_right = -14
-	box.offset_top = 12
-	box.offset_bottom = -12
+	box.offset_left = 10 if compact else 14
+	box.offset_right = -10 if compact else -14
+	box.offset_top = 8 if compact else 12
+	box.offset_bottom = -8 if compact else -12
 	box.add_theme_constant_override("separation", 4)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(box)
-	text_name = _lbl(26, Color(1.0, 0.82, 0.5))
-	text_name.custom_minimum_size = Vector2(0, 62)
+	text_name = _lbl(z["name"], Color(1.0, 0.82, 0.5))
+	text_name.custom_minimum_size = Vector2(0, z["name_h"])
 	text_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	box.add_child(text_name)
 	var slot_holder = CenterContainer.new()
-	slot_holder.custom_minimum_size = Vector2(0, 112)
+	slot_holder.custom_minimum_size = Vector2(0, z["slot"])
 	slot_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(slot_holder)
 	item_node = Control.new()
-	item_node.custom_minimum_size = Vector2(112, 112)
+	item_node.custom_minimum_size = Vector2(z["slot"], z["slot"])
 	item_node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	slot_holder.add_child(item_node)
 	# rich text so "+" stats can be green and "-" stats red
@@ -60,7 +67,7 @@ func _build_layout():
 	text_stats.scroll_active = false
 	text_stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text_stats.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	text_stats.add_theme_font_size_override("normal_font_size", 18)
+	text_stats.add_theme_font_size_override("normal_font_size", z["stats"])
 	text_stats.add_theme_color_override("default_color", Color(0.93, 0.86, 0.8))
 	text_stats.add_theme_color_override("font_outline_color", Color(0.12, 0, 0.04))
 	text_stats.add_theme_constant_override("outline_size", 4)
@@ -73,12 +80,12 @@ func _build_layout():
 	box.add_child(cost_row)
 	var coin = TextureRect.new()
 	coin.texture = load("res://Assets/HUD/coin.png")
-	coin.custom_minimum_size = Vector2(40, 40)
+	coin.custom_minimum_size = Vector2(z["coin"], z["coin"])
 	coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	coin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cost_row.add_child(coin)
-	text_cost = _lbl(32, Color(1.0, 0.9, 0.4), HORIZONTAL_ALIGNMENT_LEFT)
+	text_cost = _lbl(z["cost"], Color(1.0, 0.9, 0.4), HORIZONTAL_ALIGNMENT_LEFT)
 	text_cost.autowrap_mode = TextServer.AUTOWRAP_OFF
 	cost_row.add_child(text_cost)
 
@@ -86,7 +93,7 @@ func _build_layout():
 func _ready():
 	_build_layout()
 	self.item.custom_minimum_size = Vector2(150, 150)
-	self.item.scale = Vector2(0.75, 0.75)
+	self.item.scale = Vector2.ONE * SIZES[compact]["item"]
 	self.item.position = Vector2.ZERO
 	item_node.add_child(self.item)
 	refresh()

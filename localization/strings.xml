@@ -352,6 +352,8 @@
     <string name="t_ec7e8d90c858">"It feeds. You feed."</string>
     <!-- story intro -->
     <string name="t_b09d95ddcba9">"It started as a joke at a midnight gathering.\n\nJRXD dropped his darkest track yet: a ninety-minute sequence called RIFT PROTOCOL. Estrag0n had tuned it to the same brain rhythms he spent years measuring in the lab."</string>
+    <!-- ItemSelection.gd -->
+    <string name="t_9dea4016dbcc">"Items"</string>
     <!-- story ending 2 -->
     <string name="t_76083f75f82c">"JRXD laughed as the spider mech collapsed. Then he put his headphones on and played the Rift its own song, backwards. The tear folded shut behind him. His next track is going to be unreasonable."</string>
     <!-- power 2 -->
@@ -606,7 +608,7 @@
     <string name="t_26f93e6e68e2">"Star"</string>
     <!-- MainMenu.tscn -->
     <string name="t_a6122a65eaa6">"Start"</string>
-    <!-- ItemSelection.tscn -->
+    <!-- ItemSelection.gd -->
     <string name="t_452a7601dbc6">"Stats"</string>
     <!-- PlayerSelection.gd -->
     <string name="t_d41c975829f2">"Super power: %1$s"</string>
@@ -726,6 +728,8 @@
     <string name="t_d911b34823c7">"Wave"</string>
     <!-- GameWon.gd -->
     <string name="t_2b9b3c07fef7">"Wave %1$s survived"</string>
+    <!-- ItemSelection.gd -->
+    <string name="t_8a90c0eea4a6">"Weapons"</string>
     <!-- PlayerStats.gd -->
     <string name="t_5a7b499dd6cb">"Weapons carried"</string>
     <!-- enemy 8 -->

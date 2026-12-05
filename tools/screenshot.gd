@@ -137,6 +137,21 @@ func _process(_d):
 	if mode == "shopitems" and scene_key == "shop" and frames == 40:
 		var sc2 = get_tree().current_scene
 		sc2.shop_list.get_parent().scroll_horizontal = 2400
+	# shop with bought items (green / red parts of the bars) and a purchase in flight
+	if mode == "buy" and scene_key == "shop" and frames == 20:
+		var sc3 = get_tree().current_scene
+		for iid in ["2", "1"]:
+			var it = load("res://Scenes/Items/Item.tscn").instantiate()
+			it.set_item(iid, "item")
+			GameData.player.add_item(it)
+		sc3._fill_inventory()
+		sc3.bars.set_values(sc3.StatBars.compute())
+	if mode == "buy" and scene_key == "shop" and frames == 30:
+		var sc4 = get_tree().current_scene
+		for c in sc4.shop_list.get_children():
+			if c.item.type == "item" and not c.disabled:
+				sc4._on_shop_item_pressed(c)
+				break
 	if mode == "stats" and scene_key == "shop" and frames == 40:
 		get_tree().current_scene._on_button_player_stats_pressed()
 	if mode == "stats2" and scene_key == "shop" and frames == 40:

@@ -113,6 +113,16 @@ The only non-generated art is the JRod Games studio splash logo (`Assets/Logo`).
   blinks at the top. The wave is won when every enemy is dead (`game_scene.gd` `_start_clearing` / `_update_clearing`).
   The final wave (20) still ends through the boss and the portal.
 
+## Shop
+
+* `Scenes/UIScenes/ItemSelection.gd` builds the shop in code: left the hero (animated, dressed), his 13 primary
+  stats as bars (`stat_bars.gd`: warm = the hero's own value incl. levels, green = what items add, red stripes =
+  what items take away, number turns green / red when it differs from the hero's value), owned weapons (6 slots)
+  and items; right a scrollable 3-column grid of compact offer cards (`ShopItem.gd`, `compact = true`) and "Go".
+* Buying flies the icon in an arc to the hero (items) or into its weapon slot; then the bars animate, the change
+  pops next to the bar ("+8" / "-5"), the hero flashes and sparkles. "Stats" still shows every stat as numbers.
+* `tools/screenshot.tscn -- shop out.png <hero> <frames> buy` renders the shop with items and a purchase in flight.
+
 ## Menus, score and leaderboard
 
 * **Fonts** - the pixel font is the project default (`gui/theme/custom_font`), so every label uses it.
